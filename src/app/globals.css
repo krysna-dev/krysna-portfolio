@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-dark: #0B0F10;
+  --bg-light: #F3F4F1;
+  --accent-emerald: #10B981;
+  --accent-emerald-dark: #0D9468;
+}
+
+html {
+  background-color: var(--bg-dark);
+  color: var(--bg-light);
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--bg-light);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent-emerald);
+  color: var(--bg-dark);
+}
+
+/* Custom cursor visibility rule (only when desktop fine-pointer custom cursor is active) */
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Signature stepped flash button motif inspired by weflash.studio */
+.flash-btn {
+  position: relative;
+  border-radius: 9999px;
+  transition:
+    border-radius 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.flash-btn::before,
+.flash-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.25s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flash-btn:hover,
+.flash-btn:focus-visible {
+  border-radius: 4px;
+  clip-path: polygon(
+    0% 10%,
+    6% 10%,
+    6% 0%,
+    94% 0%,
+    94% 12%,
+    100% 12%,
+    100% 88%,
+    94% 88%,
+    94% 100%,
+    6% 100%,
+    6% 88%,
+    0% 88%
+  );
+}
+
+.flash-btn:active {
+  transform: scale(0.97);
+}
+
+/* Glint top border for secondary hero button */
+.flash-glint {
+  position: relative;
+  overflow: hidden;
+}
+
+.flash-glint::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 45%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(243, 244, 241, 0.85), transparent);
+  animation: glint-sweep 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes glint-sweep {
+  0%, 40% {
+    left: -60%;
+    opacity: 0;
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    left: 120%;
+    opacity: 0;
+  }
+}
+
+/* Marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-wrap:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Restrained ambient radial glow matching weflash.studio atmosphere */
+.ambient-emerald-top {
+  background: radial-gradient(
+    ellipse 60% 45% at 50% 0%,
+    rgba(16, 185, 129, 0.11) 0%,
+    rgba(16, 185, 129, 0.03) 45%,
+    transparent 75%
+  );
+}
+
+.ambient-emerald-bottom {
+  background: radial-gradient(
+    ellipse 65% 55% at 50% 85%,
+    rgba(16, 185, 129, 0.12) 0%,
+    rgba(16, 185, 129, 0.03) 48%,
+    transparent 76%
+  );
+}
+
+/* Progressive blur-to-sharp quote reveal */
+.blur-reveal {
+  transition: filter 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Stepped cursor badge shape */
+.stepped-tag {
+  clip-path: polygon(
+    0% 12%,
+    5% 12%,
+    5% 0%,
+    95% 0%,
+    95% 12%,
+    100% 12%,
+    100% 88%,
+    95% 88%,
+    95% 100%,
+    5% 100%,
+    5% 88%,
+    0% 88%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  .flash-glint::after {
+    animation: none;
+  }
+  .flash-btn,
+  .blur-reveal {
+    transition: none;
+  }
+}
