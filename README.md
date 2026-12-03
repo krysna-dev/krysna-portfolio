@@ -44,7 +44,7 @@ I'm passionate about software development, artificial intelligence, and building
 ## Connect With Me
 
 - **Portfolio:** [krysna.is-a.dev](https://krysna.is-a.dev)
-- **GitHub:** [Your GitHub Profile](https://github.com/krysna-dev)
+- **GitHub:** [krysna-dev](https://github.com/krysna-dev)
 - **LinkedIn:** [Krishna Bala Shrestha](https://www.linkedin.com/in/krishna-bala-shrestha/)
 
 ---
