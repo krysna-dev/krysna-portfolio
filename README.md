@@ -1,19 +1,19 @@
-# KRYSNA - Developer Portfolio
+## KRYSNA - Developer Portfolio
 
-## Building meaningful digital experiences through technology, creativity, and continuous learning.
+###Building meaningful digital experiences through technology, creativity, and continuous learning.
 
 Welcome to my personal developer portfolio! I'm **Krishna Bala Shrestha**, an aspiring Software Engineer and Information Technology student based in Kathmandu, Nepal.
 
 I'm passionate about software development, artificial intelligence, and building practical solutions to real-world problems. I enjoy exploring new technologies, experimenting with ideas, and continuously improving my development skills.
 
-## About Me
+### About Me
 
 - 🎓 BSc in Information Technology student.
 - 💻 Aspiring Software Engineer with an interest in AI & Machine Learning.
 - 🚀 Interested in building useful, user-focused digital products.
 - 🧠 Continuously learning, experimenting, and developing new skills.
 
-## Tech Stack
+### Tech Stack
 
 **Languages & Development**
 - Python
@@ -33,7 +33,7 @@ I'm passionate about software development, artificial intelligence, and building
 - Google AI Studio
 - Claude
 
-## Featured Projects
+### Featured Projects
 
 | Project | Description |
 |---|---|
@@ -41,7 +41,7 @@ I'm passionate about software development, artificial intelligence, and building
 | ATITHI | A guest-first digital dining experience with QR-based restaurant ordering. |
 | Secure Nagarik | An emergency SOS solution featuring alerts and live location sharing. |
 
-## Connect With Me
+### Connect With Me
 
 - **Portfolio:** [krysna.is-a.dev](https://krysna.is-a.dev)
 - **GitHub:** [krysna-dev](https://github.com/krysna-dev)
