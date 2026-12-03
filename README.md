@@ -1,6 +1,6 @@
 ## KRYSNA - Developer Portfolio
 
-###Building meaningful digital experiences through technology, creativity, and continuous learning.
+### Building meaningful digital experiences through technology, creativity, and continuous learning.
 
 Welcome to my personal developer portfolio! I'm **Krishna Bala Shrestha**, an aspiring Software Engineer and Information Technology student based in Kathmandu, Nepal.
 
