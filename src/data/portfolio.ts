@@ -1,4 +1,4 @@
-export type CapabilityCategory = "AI & Prompting" | "Data & BI" | "Manual QA" | "UI & Web";
+export type CapabilityCategory = "AI & Prompting" | "Data & BI" | "QA & Testing" | "UI & Web";
 
 export interface ProjectItem {
   slug: string;
@@ -74,7 +74,7 @@ export const SITE_CONFIG = {
     projectsEyebrow: "CASE STUDIES & RECEIPTS",
     projectsHeadline: "Selected work—and what actually happened.",
     capabilitiesEyebrow: "CAPABILITIES",
-    capabilitiesHeadline: "Different problems need different lenses. I carry four.",
+    capabilitiesHeadline: "Different problems need different lenses.\nI carry four.",
     trackRecordEyebrow: "TRACK RECORD",
     trackRecordHeadline: "Learned on paper. Proven in delivery.",
     footerHeadline:
@@ -124,7 +124,7 @@ export const PROJECTS: ProjectItem[] = [
     index: "02",
     title: "E-Commerce Website Manual QA Testing (SauceDemo)",
     subtitle: "Persona-driven regression suite & formal release gate report",
-    category: "Manual QA",
+    category: "QA & Testing",
     stamp: "NO-GO ISSUED",
     outcome:
       "36 test cases across 6 personas, 77.8% pass rate, 9 defects logged, and a formal No-Go release summary.",
@@ -260,7 +260,7 @@ export const CAPABILITIES: CapabilityPillar[] = [
   {
     id: "manual-qa",
     number: "03",
-    title: "Manual QA",
+    title: "QA & Testing",
     headline: "Stress-testing user flows before real users do.",
     description:
       "Persona-based test plans and reproducible defect reports.",

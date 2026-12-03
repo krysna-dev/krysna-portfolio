@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
-import { ArrowUpRight, Award, ChevronDown, ChevronUp, ShieldCheck } from "lucide-react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowUpRight, Award, ChevronDown, ChevronUp, MapPin, ShieldCheck } from "lucide-react";
 import {
   CERTIFICATIONS,
   EXPERIENCES,
@@ -13,9 +13,33 @@ import { RevealText } from "./RevealText";
 
 type ExpFilter = "all" | ExperienceItem["type"];
 
-export function TrackRecordSection() {
+interface TrackRecordSectionProps {
+  onSectionLightChange?: (isLight: boolean) => void;
+}
+
+export function TrackRecordSection({ onSectionLightChange }: TrackRecordSectionProps) {
+  const sectionRef = useRef<HTMLDivElement | null>(null);
   const [expFilter, setExpFilter] = useState<ExpFilter>("all");
   const [expandedNotes, setExpandedNotes] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    const updateLightSection = () => {
+      const section = sectionRef.current;
+      if (!section) return;
+
+      const rect = section.getBoundingClientRect();
+      const viewportMiddle = window.innerHeight * 0.45;
+      onSectionLightChange?.(rect.top <= viewportMiddle && rect.bottom >= viewportMiddle);
+    };
+
+    updateLightSection();
+    window.addEventListener("scroll", updateLightSection, { passive: true });
+    window.addEventListener("resize", updateLightSection);
+    return () => {
+      window.removeEventListener("scroll", updateLightSection);
+      window.removeEventListener("resize", updateLightSection);
+    };
+  }, [onSectionLightChange]);
 
   const filteredExperiences = useMemo(() => {
     if (expFilter === "all") return EXPERIENCES;
@@ -29,89 +53,123 @@ export function TrackRecordSection() {
   return (
     <section
       id="track-record"
-      data-tone="dark"
-      className="relative py-24 sm:py-32 px-5 sm:px-8 lg:px-12 border-t border-[#F3F4F1]/10"
+      className="relative pb-16 sm:pb-32 border-t border-[#F3F4F1]/10"
     >
-      <div className="relative z-10 max-w-[1440px] mx-auto space-y-20 sm:space-y-24">
+      <div className="space-y-14 sm:space-y-24">
         {/* Section Header + Experience / Leadership / Education Ledger */}
-        <div>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
-            <div>
-              <RevealText
-                as="p"
-                className="font-mono text-xs uppercase tracking-[0.22em] text-[#10B981] font-semibold mb-4"
-              >
-                {SITE_CONFIG.copy.trackRecordEyebrow}
-              </RevealText>
-              <RevealText
-                as="h2"
-                className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.06] tracking-tight text-[#F3F4F1]"
-              >
-                {SITE_CONFIG.copy.trackRecordHeadline}
-              </RevealText>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {(
-                [
-                  ["all", "All"],
-                  ["work", "Experience"],
-                  ["leadership", "Leadership"],
-                  ["education", "Education"],
-                ] as const
-              ).map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setExpFilter(key)}
-                  className={`flash-btn px-4 py-2 text-xs font-semibold uppercase tracking-wider border transition-colors ${
-                    expFilter === key
-                      ? "bg-[#F3F4F1] text-[#0B0F10] border-[#F3F4F1]"
-                      : "bg-transparent text-[#F3F4F1]/70 border-[#F3F4F1]/20 hover:border-[#F3F4F1]"
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="divide-y divide-[#F3F4F1]/12 border-y border-[#F3F4F1]/12">
-            {filteredExperiences.map((item) => (
-              <div
-                key={`${item.role}-${item.organization}`}
-                className="py-6 sm:py-7 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-start"
-              >
-                <div className="lg:col-span-3 font-mono text-xs uppercase tracking-wider text-[#F3F4F1]/55">
-                  <RevealText as="div">{item.period}</RevealText>
-                  <RevealText as="div" className="text-[#10B981] mt-1">{item.location}</RevealText>
-                </div>
-                <div className="lg:col-span-4">
-                  <RevealText as="h3" className="text-lg sm:text-xl font-bold text-[#F3F4F1]">
-                    {item.role}
-                  </RevealText>
-                  <RevealText as="p" className="text-sm text-[#F3F4F1]/70 mt-0.5">
-                    {item.organization}
-                  </RevealText>
-                </div>
+        <div ref={sectionRef} data-tone="light" className="relative">
+          <div aria-hidden="true" className="absolute inset-0 bg-[#F3F4F1] z-[1]" />
+          <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-32">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+              <div>
                 <RevealText
                   as="p"
-                  className="lg:col-span-5 text-sm sm:text-base text-[#F3F4F1]/75 leading-relaxed"
+                  className="font-mono text-xs uppercase tracking-[0.22em] text-[#10B981] font-semibold mb-4"
                 >
-                  {item.summary}
+                  {SITE_CONFIG.copy.trackRecordEyebrow}
+                </RevealText>
+                <RevealText
+                  as="h2"
+                  fluidTextColor="white"
+                  className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.06] tracking-tight text-[#0B0F10]"
+                >
+                  {SITE_CONFIG.copy.trackRecordHeadline}
                 </RevealText>
               </div>
-            ))}
+
+              <div className="flex w-full min-w-0 flex-nowrap gap-2 lg:w-auto">
+                {(
+                  [
+                    ["all", "All"],
+                    ["work", "Experience"],
+                    ["leadership", "Leadership"],
+                    ["education", "Education"],
+                  ] as const
+                ).map(([key, label]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setExpFilter(key)}
+                    className={`flash-btn min-w-0 flex-1 whitespace-nowrap px-1 py-2 text-[9px] sm:px-2 sm:text-[10px] lg:flex-none lg:px-4 lg:text-xs font-semibold uppercase tracking-wider border transition-colors ${
+                      expFilter === key
+                        ? "bg-[#0B0F10] text-[#F3F4F1] border-[#0B0F10]"
+                        : "bg-transparent text-[#0B0F10]/75 border-[#0B0F10]/20 hover:border-[#0B0F10]"
+                    }`}
+                  >
+                    <RevealText fluidTextColor="white">{label}</RevealText>
+                    <span aria-hidden="true" className="fluid-reveal-copy fluid-border-copy" />
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              {filteredExperiences.map((item) => (
+                <div
+                  key={`${item.role}-${item.organization}`}
+                  className="rounded-2xl border border-[#0B0F10]/10 bg-[#FAFAF8] p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-start shadow-[0_14px_38px_-20px_rgba(11,15,16,0.12)]"
+                >
+                  <div className="lg:col-span-3 flex flex-wrap items-center gap-x-3 gap-y-2 lg:flex-col lg:items-start lg:gap-2">
+                    <RevealText
+                      as="div"
+                      fluidReveal={false}
+                      className="inline-flex w-fit items-center rounded-full border border-[#10B981]/25 bg-[#10B981]/[0.07] px-3 py-1.5 font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.1em] text-[#0B0F10]"
+                    >
+                      {item.period}
+                    </RevealText>
+                    <RevealText
+                      as="div"
+                      fluidReveal={false}
+                      className="inline-flex w-fit items-center gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#0B0F10]/60"
+                    >
+                      <RevealText fluidTextColor="white" className="shrink-0 text-[#10B981]">
+                        <MapPin aria-hidden="true" className="h-3 w-3" />
+                      </RevealText>
+                      {item.location}
+                    </RevealText>
+                  </div>
+                  <div className="lg:col-span-4">
+                    <RevealText
+                      as="h3"
+                      fluidReveal={false}
+                      className="text-lg sm:text-xl font-bold text-[#0B0F10]"
+                    >
+                      {item.role}
+                    </RevealText>
+                    <RevealText
+                      as="p"
+                      fluidReveal={false}
+                      className="text-sm text-[#0B0F10] mt-0.5"
+                    >
+                      {item.organization}
+                    </RevealText>
+                  </div>
+                  <RevealText
+                    as="p"
+                    fluidReveal={false}
+                    className="lg:col-span-5 text-sm sm:text-base text-[#0B0F10] leading-relaxed"
+                  >
+                    {item.summary}
+                  </RevealText>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
         {/* Verified Certifications */}
-        <div>
+        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="flex items-center gap-2.5 mb-6">
-            <Award className="w-4 h-4 text-[#10B981]" />
-            <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-[#F3F4F1]/70">
+            <RevealText fluidTextColor="white" className="text-[#10B981]">
+              <Award className="w-4 h-4" />
+            </RevealText>
+            <RevealText
+              as="h3"
+              fluidTextColor="white"
+              className="font-mono text-xs uppercase tracking-[0.2em] text-[#F3F4F1]/70"
+            >
               Verified Certifications
-            </h3>
+            </RevealText>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
@@ -122,30 +180,40 @@ export function TrackRecordSection() {
                 target="_blank"
                 rel="noreferrer"
                 data-cursor="VERIFY"
-                className="group rounded-2xl border border-[#F3F4F1]/12 bg-transparent p-5 sm:p-6 flex flex-col justify-between gap-5 hover:border-[#10B981]/60 transition-colors"
+                className="group rounded-2xl border border-[#F3F4F1]/12 bg-[#12181A]/90 p-5 sm:p-6 flex flex-col justify-between gap-5 transition-colors duration-300 hover:border-[#F3F4F1]/35"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#10B981]">
-                      <ShieldCheck className="w-3.5 h-3.5" />
-                      <RevealText>Verified</RevealText>
+                      <RevealText fluidTextColor="white">
+                        <ShieldCheck className="w-3.5 h-3.5" />
+                      </RevealText>
+                      <RevealText fluidReveal={false}>Verified</RevealText>
                     </span>
                     {cert.date && (
-                      <RevealText className="font-mono text-[11px] text-[#F3F4F1]/50">
+                      <RevealText fluidReveal={false} className="font-mono text-[11px] text-[#F3F4F1]/50">
                         {cert.date}
                       </RevealText>
                     )}
                   </div>
-                  <RevealText as="h4" className="text-lg font-bold text-[#F3F4F1] leading-snug">
+                  <RevealText
+                    as="h4"
+                    fluidReveal={false}
+                    className="text-lg font-bold text-[#F3F4F1] leading-snug"
+                  >
                     {cert.title}
                   </RevealText>
-                  <RevealText as="p" className="text-xs text-[#F3F4F1]/60 mt-1">
+                  <RevealText fluidReveal={false} as="p" className="text-xs text-[#F3F4F1]/60 mt-1">
                     {cert.issuer}
                   </RevealText>
                 </div>
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#F3F4F1]/80 group-hover:text-[#10B981] transition-colors">
-                  Inspect Credential
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <RevealText fluidReveal={false} className="whitespace-nowrap">
+                    Inspect Credential
+                  </RevealText>
+                  <RevealText fluidTextColor="white" className="shrink-0">
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </RevealText>
                 </span>
               </a>
             ))}
@@ -153,12 +221,16 @@ export function TrackRecordSection() {
         </div>
 
         {/* Mentor Recommendations (Balanced 2-column grid with verbatim excerpt + full note toggle) */}
-        <div>
+        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#10B981] mb-2">
+              <RevealText
+                as="p"
+                fluidTextColor="white"
+                className="font-mono text-xs uppercase tracking-[0.2em] text-[#10B981] mb-2"
+              >
                 Mentor Notes
-              </p>
+              </RevealText>
               <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#F3F4F1]">
                 Verified LinkedIn Recommendations
               </h3>
@@ -169,7 +241,12 @@ export function TrackRecordSection() {
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[#F3F4F1]/70 hover:text-[#10B981] transition-colors"
             >
-              View on LinkedIn <ArrowUpRight className="w-3.5 h-3.5" />
+              <RevealText fluidTextColor="white" className="whitespace-nowrap">
+                View on LinkedIn
+              </RevealText>
+              <RevealText fluidTextColor="white" className="shrink-0">
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </RevealText>
             </a>
           </div>
 
@@ -179,17 +256,19 @@ export function TrackRecordSection() {
               return (
                 <article
                   key={t.id}
-                  className="rounded-2xl border border-[#F3F4F1]/12 bg-transparent p-6 sm:p-8 flex flex-col justify-between gap-6"
+                  className="rounded-2xl border border-[#F3F4F1]/12 bg-[#12181A]/90 p-6 sm:p-8 flex flex-col justify-between gap-6 transition-colors duration-300 hover:border-[#F3F4F1]/35"
                 >
                   <div>
                     <RevealText
                       as="div"
+                      fluidReveal={false}
                       className="font-mono text-[11px] uppercase tracking-wider text-[#10B981] mb-4"
                     >
                       {t.context}
                     </RevealText>
                     <RevealText
                       as="blockquote"
+                      fluidReveal={false}
                       className="text-base sm:text-lg text-[#F3F4F1]/90 leading-relaxed font-normal"
                     >
                       {`“${isExpanded ? t.fullQuote : t.excerpt}”`}
@@ -198,10 +277,14 @@ export function TrackRecordSection() {
 
                   <div className="pt-5 border-t border-[#F3F4F1]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                      <RevealText as="div" className="font-bold text-[#F3F4F1]">
+                      <RevealText as="div" fluidReveal={false} className="font-bold text-[#F3F4F1]">
                         {t.name}
                       </RevealText>
-                      <RevealText as="div" className="text-xs text-[#F3F4F1]/60 leading-relaxed mt-0.5">
+                      <RevealText
+                        as="div"
+                        fluidReveal={false}
+                        className="text-xs text-[#F3F4F1]/60 leading-relaxed mt-0.5"
+                      >
                         {t.role}
                       </RevealText>
                     </div>

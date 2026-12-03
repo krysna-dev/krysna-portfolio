@@ -14,7 +14,7 @@ export function CapabilitiesSection({ onSelectCategory }: CapabilitiesSectionPro
     <section
       id="capabilities"
       data-tone="dark"
-      className="relative py-24 sm:py-32 px-5 sm:px-8 lg:px-12 overflow-hidden"
+      className="relative py-16 sm:py-32 px-5 sm:px-8 lg:px-12 overflow-hidden"
     >
       <div className="relative z-10 max-w-[1440px] mx-auto">
         {/* Header + Oversized Stacked Pillars (weflash.studio Services rhythm) */}
@@ -28,7 +28,8 @@ export function CapabilitiesSection({ onSelectCategory }: CapabilitiesSectionPro
             </RevealText>
             <RevealText
               as="h2"
-              className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.06] tracking-tight text-[#F3F4F1]"
+              fluidReveal={false}
+              className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.06] tracking-tight text-[#F3F4F1] whitespace-pre-line"
             >
               {SITE_CONFIG.copy.capabilitiesHeadline}
             </RevealText>
@@ -39,6 +40,7 @@ export function CapabilitiesSection({ onSelectCategory }: CapabilitiesSectionPro
               <RevealText
                 key={cap.id}
                 as="div"
+                fluidTextColor={idx === 0 ? "dark" : "white"}
                 className={`text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold uppercase leading-[0.98] tracking-tight transition-colors ${
                   idx === 0 ? "text-[#10B981]" : "text-[#F3F4F1]/22 hover:text-[#F3F4F1]/80"
                 }`}
@@ -54,15 +56,21 @@ export function CapabilitiesSection({ onSelectCategory }: CapabilitiesSectionPro
           {CAPABILITIES.map((cap) => (
             <article
               key={cap.id}
-              className="group rounded-2xl border border-[#F3F4F1]/12 bg-transparent p-6 sm:p-8 flex flex-col justify-between transition-colors duration-300 hover:border-[#F3F4F1]/35"
+              className="group rounded-2xl border border-[#F3F4F1]/12 bg-[#12181A]/90 p-6 sm:p-8 flex flex-col justify-between transition-colors duration-300 hover:border-[#F3F4F1]/35"
             >
               <div>
                 <div className="flex items-center justify-between gap-4 mb-6">
                   <div className="flex items-center gap-3">
-                    <RevealText className="font-mono text-xs font-bold text-[#10B981]">
+                    <RevealText
+                      fluidReveal={false}
+                      className="font-mono text-xs font-bold text-[#A7F3D0]"
+                    >
                       {cap.number}
                     </RevealText>
-                    <RevealText className="font-mono text-xs uppercase tracking-widest text-[#F3F4F1]/55">
+                    <RevealText
+                      fluidReveal={false}
+                      className="font-mono text-xs uppercase tracking-widest text-[#F3F4F1]/55"
+                    >
                       {cap.title}
                     </RevealText>
                   </div>
@@ -78,12 +86,14 @@ export function CapabilitiesSection({ onSelectCategory }: CapabilitiesSectionPro
 
                 <RevealText
                   as="h3"
+                  fluidReveal={false}
                   className="text-xl sm:text-2xl font-bold leading-snug text-[#F3F4F1] mb-3"
                 >
                   {cap.headline}
                 </RevealText>
                 <RevealText
                   as="p"
+                  fluidReveal={false}
                   className="text-sm sm:text-base text-[#F3F4F1]/70 leading-relaxed mb-6"
                 >
                   {cap.description}
@@ -93,12 +103,13 @@ export function CapabilitiesSection({ onSelectCategory }: CapabilitiesSectionPro
               <div className="pt-5 border-t border-[#F3F4F1]/10 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap gap-1.5">
                   {cap.tools.map((tool) => (
-                    <span
+                    <RevealText
                       key={tool}
+                      fluidReveal={false}
                       className="font-mono text-[11px] px-2.5 py-1 rounded-full bg-[#F3F4F1]/[0.06] text-[#F3F4F1]/80"
                     >
                       {tool}
-                    </span>
+                    </RevealText>
                   ))}
                 </div>
               </div>

@@ -338,7 +338,7 @@ uniform sampler2D uDye;
 uniform vec2 uDyeSize;
 uniform vec2 uDyeTexelSize;
 uniform float uTexelPerPx; // dyeW / cssW (dye texels per CSS px)
-uniform float uLightTone;  // 0.0 = #0B0F10 dark, 1.0 = #F3F4F1 light
+uniform vec2 uLightSurfaceBounds; // normalized UV bounds [bottom, top]
 
 vec4 cubicWeights(float x) {
   float x2 = x * x;
@@ -398,12 +398,15 @@ void main() {
   vec2 gradNorm = gradTexel > 1e-5 ? grad / gradTexel : vec2(0.0);
   float facing = smoothstep(0.05, 0.85, dot(-gradNorm, lightDir));
 
-  // Emerald Green palette adapting across dark (#0B0F10) and light (#F3F4F1) surfaces
-  vec3 emeraldOnDark = vec3(0.063, 0.725, 0.506);  // #10B981
-  vec3 emeraldOnLight = vec3(0.051, 0.580, 0.408); // #0D9468
-  vec3 baseColor = mix(emeraldOnDark, emeraldOnLight, uLightTone);
+  float isOnLightSurface =
+    step(uLightSurfaceBounds.x, vUv.y) * step(vUv.y, uLightSurfaceBounds.y);
 
-  float uSheen = mix(0.22, 0.12, uLightTone);
+  // Color each part of the fluid according to the page surface underneath it.
+  vec3 emeraldOnDark = vec3(0.063, 0.725, 0.506);  // #10B981
+  vec3 darkOnLight = vec3(0.043, 0.059, 0.063);    // #0B0F10
+  vec3 baseColor = mix(emeraldOnDark, darkOnLight, isOnLightSurface);
+
+  float uSheen = mix(0.22, 0.0, isOnLightSurface);
   vec3 gammaMixed = mix(sqrt(baseColor), vec3(1.0), band * facing * uSheen);
   vec3 finalColor = gammaMixed * gammaMixed;
 
@@ -464,8 +467,6 @@ export class StableFluidEngine {
   private lastScrollY = 0;
   private isPaused = false;
   private isDisposed = false;
-  private lightToneTarget = 0;
-  private lightToneCurrent = 0;
   private onFrameRendered?: (active: boolean, canvas: HTMLCanvasElement) => void;
 
   constructor({ canvas, onUnsupported, onFrameRendered }: FluidEngineOptions) {
@@ -521,8 +522,8 @@ export class StableFluidEngine {
         uStrokeRadius: { value: strokeRadInit },
         uSplashCount: { value: 0 },
         uSplashPos: { value: splashPosInit },
-        uSplashRadius: { value: 0.085 },
-        uSplashSpeed: { value: 120 },
+        uSplashRadius: { value: 0.055 },
+        uSplashSpeed: { value: 42 },
         uSplashSwirl: { value: 0.35 },
       },
       depthTest: false,
@@ -623,7 +624,7 @@ export class StableFluidEngine {
         uDyeSize: { value: new THREE.Vector2() },
         uDyeTexelSize: { value: new THREE.Vector2() },
         uTexelPerPx: { value: 0.5 },
-        uLightTone: { value: 0 },
+        uLightSurfaceBounds: { value: new THREE.Vector2(2, -1) },
       },
       transparent: true,
       blending: THREE.CustomBlending,
@@ -806,7 +807,7 @@ export class StableFluidEngine {
     this.dyeCleared = false;
   }
 
-  public addSplash(clientX: number, clientY: number, strength = 0.6) {
+  public addSplash(clientX: number, clientY: number, strength = 0.18) {
     if (this.isPaused || this.isDisposed) return;
     if (this.activeSplashes.length >= 4) {
       this.activeSplashes.shift();
@@ -821,7 +822,7 @@ export class StableFluidEngine {
     });
     const now = performance.now();
     this.lastInputTime = now;
-    this.dyeLevel = Math.max(this.dyeLevel, 1.05);
+    this.dyeLevel = Math.max(this.dyeLevel, 0.5 + strength * 0.4);
     this.velCleared = false;
     this.dyeCleared = false;
   }
@@ -833,8 +834,14 @@ export class StableFluidEngine {
     this.isStrokeStart = true;
   }
 
-  public setLightTone(isLight: boolean) {
-    this.lightToneTarget = isLight ? 1 : 0;
+  public setLightSurfaceBounds(rect: Pick<DOMRectReadOnly, "top" | "bottom"> | null) {
+    const bounds = this.compositeMat.uniforms.uLightSurfaceBounds.value as THREE.Vector2;
+    if (!rect) {
+      bounds.set(2, -1);
+      return;
+    }
+
+    bounds.set(1 - rect.bottom / this.cssH, 1 - rect.top / this.cssH);
   }
 
   public setPaused(paused: boolean) {
@@ -918,8 +925,6 @@ export class StableFluidEngine {
         return;
       }
 
-      this.lightToneCurrent += (this.lightToneTarget - this.lightToneCurrent) * Math.min(1, dt * 10);
-
       // Anchor dye trails to page scroll position
       const currentScrollY = window.scrollY;
       const scrollDelta = currentScrollY - this.lastScrollY;
@@ -940,7 +945,7 @@ export class StableFluidEngine {
           Math.pow(sp.strength, 1.28) *
           mobileBlotScale *
           (0.6 + 0.4 * Math.sqrt(p));
-        const blotPeak = 1.05 * (1 - 0.28 * p) * Math.min(1.8, 0.7 + sp.strength * 0.5);
+        const blotPeak = 0.72 * (1 - 0.28 * p) * Math.min(1, 0.72 + sp.strength * 0.35);
         activeSplashOut.push({
           x: sp.x,
           y: sp.y,
@@ -999,7 +1004,7 @@ export class StableFluidEngine {
         this.velAdvectMat.uniforms.uDrag.value = 1 - Math.pow(1 - 0.85, dtFactor);
         this.velAdvectMat.uniforms.uStrokeCount.value = strokeCount;
         this.velAdvectMat.uniforms.uSplashCount.value = splashCount;
-        this.velAdvectMat.uniforms.uSplashSpeed.value = 120 * dtFactor;
+        this.velAdvectMat.uniforms.uSplashSpeed.value = 42 * dtFactor;
         this.renderPass(this.velAdvectMat, this.velB);
         [this.velA, this.velB] = [this.velB, this.velA];
 
@@ -1050,7 +1055,6 @@ export class StableFluidEngine {
       this.renderer.setRenderTarget(null);
       this.renderer.clear(true, false, false);
       this.compositeMat.uniforms.uDye.value = this.dyeA.texture;
-      this.compositeMat.uniforms.uLightTone.value = this.lightToneCurrent;
       this.renderPass(this.compositeMat, null);
 
       this.dyeCleared = false;

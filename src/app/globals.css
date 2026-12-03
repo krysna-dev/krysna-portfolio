@@ -209,7 +209,7 @@ body {
   white-space: inherit;
   word-spacing: inherit;
   text-rendering: inherit;
-  color: #0B0F10;
+  color: #FFFFFF;
   pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
@@ -226,7 +226,35 @@ body {
 }
 
 [data-tone="light"] .fluid-reveal-copy {
-  color: #F3F4F1;
+  color: #FFFFFF;
+}
+
+.fluid-reveal-copy.fluid-reveal-copy-white {
+  color: #FFFFFF;
+}
+
+.fluid-reveal-copy.fluid-reveal-copy-dark {
+  color: var(--bg-dark);
+}
+
+.fluid-border-copy {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 0;
+  border: 1px solid #FFFFFF;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: var(--fluid-vw, 100vw) var(--fluid-vh, 100vh);
+  mask-size: var(--fluid-vw, 100vw) var(--fluid-vh, 100vh);
+  -webkit-mask-position: var(--mx, -9999px) var(--my, -9999px);
+  mask-position: var(--mx, -9999px) var(--my, -9999px);
+  -webkit-mask-image: var(--fluid-mask, linear-gradient(transparent, transparent));
+  mask-image: var(--fluid-mask, linear-gradient(transparent, transparent));
 }
 
 html.fluid-reveal-active .fluid-reveal-copy {
@@ -234,8 +262,14 @@ html.fluid-reveal-active .fluid-reveal-copy {
   visibility: visible;
 }
 
+html.fluid-reveal-active .fluid-border-copy {
+  opacity: 1;
+  visibility: visible;
+}
+
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .fluid-reveal-copy {
+  .fluid-reveal-copy,
+  .fluid-border-copy {
     display: none !important;
   }
 }

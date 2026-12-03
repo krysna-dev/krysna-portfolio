@@ -6,10 +6,9 @@ import { RevealMaskController } from "@/lib/revealMask";
 
 interface FluidCursorProps {
   enabled: boolean;
-  isLightSection: boolean;
 }
 
-export function FluidCursor({ enabled, isLightSection }: FluidCursorProps) {
+export function FluidCursor({ enabled }: FluidCursorProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const engineRef = useRef<StableFluidEngine | null>(null);
   const maskCtrlRef = useRef<RevealMaskController | null>(null);
@@ -42,7 +41,20 @@ export function FluidCursor({ enabled, isLightSection }: FluidCursorProps) {
     });
     engineRef.current = engine;
     engine.setPaused(!enabledRef.current);
-    engine.setLightTone(isLightSection);
+
+    const updateLightSurfaceBounds = () => {
+      let lightSurfaceRect: DOMRect | null = null;
+      const lightSections = document.querySelectorAll<HTMLElement>('[data-tone="light"]');
+      for (const section of lightSections) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          lightSurfaceRect = rect;
+          break;
+        }
+      }
+      engine.setLightSurfaceBounds(lightSurfaceRect);
+    };
+    updateLightSurfaceBounds();
 
     const handlePointerMove = (e: PointerEvent) => {
       if (!enabledRef.current || e.pointerType === "touch") return;
@@ -51,7 +63,7 @@ export function FluidCursor({ enabled, isLightSection }: FluidCursorProps) {
 
     const handlePointerDown = (e: PointerEvent) => {
       if (!enabledRef.current || e.pointerType === "touch") return;
-      engine.addSplash(e.clientX, e.clientY, 0.6);
+      engine.addSplash(e.clientX, e.clientY);
     };
 
     const handlePointerLeave = () => {
@@ -60,11 +72,13 @@ export function FluidCursor({ enabled, isLightSection }: FluidCursorProps) {
 
     const handleResize = () => {
       engine.resize(window.innerWidth, window.innerHeight);
+      updateLightSurfaceBounds();
       maskCtrl.updateViewportSize();
       maskCtrl.syncRects();
     };
 
     const handleScroll = () => {
+      updateLightSurfaceBounds();
       maskCtrl.syncRects();
     };
 
@@ -88,10 +102,6 @@ export function FluidCursor({ enabled, isLightSection }: FluidCursorProps) {
       maskCtrlRef.current = null;
     };
   }, []);
-
-  useEffect(() => {
-    engineRef.current?.setLightTone(isLightSection);
-  }, [isLightSection]);
 
   return (
     <canvas

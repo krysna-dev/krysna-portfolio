@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { ArrowUpRight, Check, Copy, Droplets } from "lucide-react";
 import { SITE_CONFIG } from "@/data/portfolio";
+import { RevealText } from "./RevealText";
 
 interface MenuOverlayProps {
   open: boolean;
@@ -82,7 +83,7 @@ export function MenuOverlay({
                   {item.label}
                 </span>
                 <span className="font-mono text-xs sm:text-sm uppercase tracking-widest text-[#0B0F10]/60 group-hover:text-[#0D9468]">
-                  {item.hint}
+                  <RevealText fluidTextColor="white">{item.hint}</RevealText>
                 </span>
               </button>
             );
@@ -92,9 +93,13 @@ export function MenuOverlay({
         {/* Bottom Metadata & Action Row */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-end pt-4">
           <div className="space-y-1.5">
-            <p className="font-mono text-xs uppercase tracking-widest text-[#0B0F10]/55">
+            <RevealText
+              as="p"
+              fluidTextColor="white"
+              className="font-mono text-xs uppercase tracking-widest text-[#0B0F10]/55"
+            >
               Direct Contact
-            </p>
+            </RevealText>
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
@@ -107,13 +112,19 @@ export function MenuOverlay({
                 onClick={handleCopyEmail}
                 className="inline-flex items-center gap-1.5 text-xs font-mono uppercase px-2.5 py-1 rounded-full bg-[#0B0F10]/5 hover:bg-[#10B981]/20 transition-colors"
               >
-                {copied ? <Check className="w-3 h-3 text-[#0D9468]" /> : <Copy className="w-3 h-3" />}
+                {copied ? (
+                  <RevealText fluidTextColor="white" className="text-[#0D9468]">
+                    <Check className="w-3 h-3" />
+                  </RevealText>
+                ) : (
+                  <Copy className="w-3 h-3" />
+                )}
                 {copied ? "Copied" : "Copy"}
               </button>
             </div>
-            <p className="text-xs text-[#0B0F10]/65">
+            <RevealText as="p" fluidTextColor="white" className="text-xs text-[#0B0F10]/65">
               {SITE_CONFIG.location}
-            </p>
+            </RevealText>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
@@ -123,7 +134,10 @@ export function MenuOverlay({
               rel="noreferrer"
               className="inline-flex items-center gap-1 hover:text-[#0D9468] transition-colors"
             >
-              GitHub <ArrowUpRight className="w-4 h-4" />
+              GitHub
+              <RevealText fluidTextColor="white">
+                <ArrowUpRight className="w-4 h-4" />
+              </RevealText>
             </a>
             <a
               href={SITE_CONFIG.linkedin}
@@ -131,14 +145,22 @@ export function MenuOverlay({
               rel="noreferrer"
               className="inline-flex items-center gap-1 hover:text-[#0D9468] transition-colors"
             >
-              LinkedIn <ArrowUpRight className="w-4 h-4" />
+              LinkedIn
+              <RevealText fluidTextColor="white">
+                <ArrowUpRight className="w-4 h-4" />
+              </RevealText>
             </a>
             <button
               type="button"
               onClick={onToggleFluid}
               className="inline-flex items-center gap-1.5 text-xs font-mono uppercase px-3 py-1.5 rounded-full border border-[#0B0F10]/15 hover:border-[#0D9468]"
             >
-              <Droplets className={`w-3.5 h-3.5 ${fluidEnabled ? "text-[#0D9468]" : "opacity-50"}`} />
+              <RevealText
+                fluidTextColor="white"
+                className={fluidEnabled ? "text-[#0D9468]" : "opacity-50"}
+              >
+                <Droplets className="w-3.5 h-3.5" />
+              </RevealText>
               Fluid: {fluidEnabled ? "ON" : "OFF"}
             </button>
           </div>
@@ -146,7 +168,7 @@ export function MenuOverlay({
           <div className="md:text-right">
             <a
               href={`mailto:${SITE_CONFIG.email}`}
-              className="flash-btn inline-flex items-center gap-2 bg-[#0B0F10] text-[#F3F4F1] hover:bg-[#10B981] hover:text-[#0B0F10] px-6 py-3.5 text-sm font-bold tracking-wide"
+              className="flash-btn inline-flex items-center gap-2 border border-[#F3F4F1]/55 bg-[#0B0F10] text-[#F3F4F1] hover:bg-[#10B981] hover:text-[#0B0F10] px-6 py-3.5 text-sm font-bold tracking-wide"
             >
               Email {SITE_CONFIG.name.split(" ")[0]}
               <ArrowUpRight className="w-4 h-4" />

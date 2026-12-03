@@ -24,7 +24,9 @@ export function PortfolioApp() {
   const tourRafRef = useRef<number | null>(null);
 
   const [fluidEnabled, setFluidEnabled] = useState(true);
-  const [isLightSection, setIsLightSection] = useState(false);
+  const [isProjectsLight, setIsProjectsLight] = useState(false);
+  const [isTrackRecordLight, setIsTrackRecordLight] = useState(false);
+  const isLightSection = isProjectsLight || isTrackRecordLight;
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
@@ -199,7 +201,7 @@ export function PortfolioApp() {
       <Preloader />
 
       {/* Background WebGL 2 Stable Fluids Cursor (z-[5] above section backgrounds, below z-10 content) */}
-      <FluidCursor enabled={fluidEnabled} isLightSection={isLightSection} />
+      <FluidCursor enabled={fluidEnabled} />
 
       {/* Unified Foreground Custom DOM Cursor (z-[90]) */}
       <CustomCursor enabled={fluidEnabled} isLightSection={isLightSection} />
@@ -233,7 +235,7 @@ export function PortfolioApp() {
         <ProjectsSection
           activeFilter={projectFilter}
           onFilterChange={setProjectFilter}
-          onSectionLightChange={setIsLightSection}
+          onSectionLightChange={setIsProjectsLight}
           onModalOpenChange={setModalOpen}
         />
 
@@ -244,7 +246,7 @@ export function PortfolioApp() {
           }}
         />
 
-        <TrackRecordSection />
+        <TrackRecordSection onSectionLightChange={setIsTrackRecordLight} />
       </main>
 
       <FooterSection onNavigateSection={scrollToSection} />

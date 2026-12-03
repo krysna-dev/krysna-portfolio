@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowUpRight, Check, Copy, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { KrysnaWordmark } from "./Brand";
 import { SITE_CONFIG } from "@/data/portfolio";
 import { RevealText } from "./RevealText";
@@ -27,14 +27,14 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
     <footer
       id="contact"
       data-tone="dark"
-      className="relative pt-24 sm:pt-32 pb-10 px-5 sm:px-8 lg:px-12 border-t border-[#F3F4F1]/10 overflow-hidden"
+      className="relative pt-16 sm:pt-32 pb-10 px-5 sm:px-8 lg:px-12 border-t border-[#F3F4F1]/10 overflow-hidden"
     >
       {/* Restrained emerald ambient glow */}
       <div aria-hidden="true" className="absolute inset-0 ambient-emerald-bottom pointer-events-none z-[1]" />
 
       <div className="relative z-10 max-w-[1440px] mx-auto">
         {/* Closing Footer CTA Block */}
-        <div className="max-w-4xl mb-20 sm:mb-28">
+        <div className="max-w-4xl mb-14 sm:mb-28">
           <RevealText
             as="p"
             className="font-mono text-xs uppercase tracking-[0.22em] text-[#10B981] font-semibold mb-4"
@@ -43,6 +43,7 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
           </RevealText>
           <RevealText
             as="h2"
+            fluidReveal={false}
             className="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.06] tracking-tight text-[#F3F4F1] mb-8"
           >
             {SITE_CONFIG.copy.footerHeadline}
@@ -52,7 +53,7 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
             <a
               href={`mailto:${SITE_CONFIG.email}`}
               data-cursor="MAIL"
-              className="flash-btn inline-flex items-center gap-2.5 bg-[#10B981] text-[#0B0F10] hover:bg-[#34D399] px-7 py-4 text-sm sm:text-base font-bold tracking-wide"
+              className="flash-btn inline-flex items-center gap-2.5 border border-[#F3F4F1]/55 bg-[#10B981] text-[#0B0F10] hover:bg-[#34D399] px-7 py-4 text-sm sm:text-base font-bold tracking-wide"
             >
               <Mail className="w-4 h-4" />
               Email {SITE_CONFIG.name.split(" ")[0]}
@@ -67,13 +68,17 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
             >
               {copied ? (
                 <>
-                  <Check className="w-4 h-4 text-[#10B981]" />
-                  <RevealText>Copied: {SITE_CONFIG.email}</RevealText>
+                  <RevealText fluidTextColor="white" className="shrink-0 text-[#10B981]">
+                    <Check className="w-4 h-4" />
+                  </RevealText>
+                  <RevealText fluidReveal={false}>Copied: {SITE_CONFIG.email}</RevealText>
                 </>
               ) : (
                 <>
-                  <Copy className="w-4 h-4 text-[#10B981]" />
-                  <RevealText>Copy {SITE_CONFIG.email}</RevealText>
+                  <RevealText fluidTextColor="white" className="shrink-0 text-[#10B981]">
+                    <Copy className="w-4 h-4" />
+                  </RevealText>
+                  <RevealText fluidReveal={false}>Copy {SITE_CONFIG.email}</RevealText>
                 </>
               )}
             </button>
@@ -83,19 +88,29 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
         {/* Multi-column Footer Navigation */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 py-12 border-t border-[#F3F4F1]/12 text-sm">
           <div className="space-y-3">
-            <p className="font-mono text-xs uppercase tracking-widest text-[#F3F4F1]/45">
+            <RevealText
+              as="p"
+              fluidTextColor="white"
+              className="font-mono text-xs uppercase tracking-widest text-[#F3F4F1]/45"
+            >
               Identity
-            </p>
+            </RevealText>
             <p className="font-bold text-base text-[#F3F4F1]">{SITE_CONFIG.name}</p>
-            <p className="text-[#F3F4F1]/65 leading-relaxed">
-              Data Analytics · Manual QA · Applied AI · UI/Brand Design
-            </p>
+            <RevealText as="p" fluidTextColor="white" className="text-[#F3F4F1]/65 leading-relaxed">
+              Data Analytics · QA · Applied AI
+              <br />
+              UI/Brand Design
+            </RevealText>
           </div>
 
           <div className="space-y-2.5">
-            <p className="font-mono text-xs uppercase tracking-widest text-[#F3F4F1]/45">
+            <RevealText
+              as="p"
+              fluidTextColor="white"
+              className="font-mono text-xs uppercase tracking-widest text-[#F3F4F1]/45"
+            >
               Navigation
-            </p>
+            </RevealText>
             <ul className="space-y-2">
               {[
                 ["hero", "Top"],
@@ -109,7 +124,7 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
                     onClick={() => onNavigateSection(id)}
                     className="text-[#F3F4F1]/75 hover:text-[#10B981] transition-colors"
                   >
-                    {label}
+                    <RevealText fluidTextColor="white">{label}</RevealText>
                   </button>
                 </li>
               ))}
@@ -117,28 +132,40 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
           </div>
 
           <div className="space-y-2.5">
-            <p className="font-mono text-xs uppercase tracking-widest text-[#F3F4F1]/45">
+            <RevealText
+              as="p"
+              fluidTextColor="white"
+              className="font-mono text-xs uppercase tracking-widest text-[#F3F4F1]/45"
+            >
               Direct Contact
-            </p>
+            </RevealText>
             <div className="space-y-2 text-[#F3F4F1]/75">
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
                 className="flex items-center gap-2 hover:text-[#10B981] transition-colors break-all"
               >
-                <Mail className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
-                {SITE_CONFIG.email}
+                <RevealText fluidTextColor="white" className="shrink-0 text-[#10B981]">
+                  <Mail className="w-3.5 h-3.5" />
+                </RevealText>
+                <RevealText fluidTextColor="white">{SITE_CONFIG.email}</RevealText>
               </a>
               <div className="flex items-center gap-2 text-[#F3F4F1]/60">
-                <MapPin className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
-                {SITE_CONFIG.location}
+                <RevealText fluidTextColor="white" className="shrink-0 text-[#10B981]">
+                  <MapPin className="w-3.5 h-3.5" />
+                </RevealText>
+                <RevealText fluidTextColor="white">{SITE_CONFIG.location}</RevealText>
               </div>
             </div>
           </div>
 
           <div className="space-y-2.5">
-            <p className="font-mono text-xs uppercase tracking-widest text-[#F3F4F1]/45">
+            <RevealText
+              as="p"
+              fluidTextColor="white"
+              className="font-mono text-xs uppercase tracking-widest text-[#F3F4F1]/45"
+            >
               Profiles
-            </p>
+            </RevealText>
             <div className="flex flex-col gap-2">
               <a
                 href={SITE_CONFIG.github}
@@ -146,7 +173,13 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 text-[#F3F4F1]/75 hover:text-[#10B981] transition-colors"
               >
-                GitHub (@{SITE_CONFIG.handle}) <ArrowUpRight className="w-3.5 h-3.5" />
+                <Github aria-hidden="true" className="w-4 h-4 shrink-0" />
+                <RevealText fluidTextColor="white" className="whitespace-nowrap">
+                  GitHub (@{SITE_CONFIG.handle})
+                </RevealText>
+                <RevealText fluidTextColor="white" className="shrink-0">
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </RevealText>
               </a>
               <a
                 href={SITE_CONFIG.linkedin}
@@ -154,7 +187,13 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 text-[#F3F4F1]/75 hover:text-[#10B981] transition-colors"
               >
-                LinkedIn <ArrowUpRight className="w-3.5 h-3.5" />
+                <Linkedin aria-hidden="true" className="w-4 h-4 shrink-0" />
+                <RevealText fluidTextColor="white" className="whitespace-nowrap">
+                  LinkedIn
+                </RevealText>
+                <RevealText fluidTextColor="white" className="shrink-0">
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </RevealText>
               </a>
             </div>
           </div>
@@ -166,8 +205,12 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
         </div>
 
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-4 font-mono text-[11px] uppercase tracking-wider text-[#F3F4F1]/45">
-          <span>© {new Date().getFullYear()} {SITE_CONFIG.brand} — {SITE_CONFIG.name}</span>
-          <span>Kathmandu, Nepal · Built with Evidence</span>
+          <RevealText as="span" fluidTextColor="white">
+            © {new Date().getFullYear()} {SITE_CONFIG.brand} — {SITE_CONFIG.name}
+          </RevealText>
+          <RevealText as="span" fluidTextColor="white">
+            Kathmandu, Nepal · Built with Evidence
+          </RevealText>
         </div>
       </div>
     </footer>

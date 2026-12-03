@@ -4,6 +4,7 @@ import React from "react";
 import { Droplets, Mail, Menu, X } from "lucide-react";
 import { KMonogram, KrysnaWordmark } from "./Brand";
 import { SITE_CONFIG } from "@/data/portfolio";
+import { RevealText } from "./RevealText";
 
 interface HeaderProps {
   isLightSection: boolean;
@@ -56,15 +57,16 @@ export function Header({
               title={fluidEnabled ? "Turn fluid cursor off" : "Turn fluid cursor on"}
               className={`flash-btn flex items-center gap-2 px-3.5 py-2 text-xs font-semibold tracking-wider uppercase border transition-colors ${
                 tone === "light"
-                  ? "border-[#0B0F10]/20 bg-[#F3F4F1]/90 text-[#0B0F10] hover:border-[#0B0F10]"
-                  : "border-[#F3F4F1]/20 bg-[#0B0F10]/85 text-[#F3F4F1] hover:border-[#10B981]"
+                  ? "border-[#0B0F10]/45 bg-[#F3F4F1]/90 text-[#0B0F10] hover:border-[#0B0F10]"
+                  : "border-[#F3F4F1]/45 bg-[#0B0F10]/85 text-[#F3F4F1] hover:border-[#10B981]"
               } backdrop-blur-md`}
             >
-              <Droplets
-                className={`w-3.5 h-3.5 transition-colors ${
-                  fluidEnabled ? "text-[#10B981]" : "opacity-45"
-                }`}
-              />
+              <RevealText
+                fluidTextColor="white"
+                className={`shrink-0 transition-colors ${fluidEnabled ? "text-[#10B981]" : "opacity-45"}`}
+              >
+                <Droplets className="w-3.5 h-3.5" />
+              </RevealText>
               <span className="hidden sm:inline">Fluid</span>
               <span
                 className={`font-mono text-[10px] px-1.5 py-0.5 rounded ${
@@ -75,7 +77,7 @@ export function Header({
                     : "bg-[#F3F4F1]/10 text-[#F3F4F1]/60"
                 }`}
               >
-                {fluidEnabled ? "ON" : "OFF"}
+                <RevealText fluidTextColor="white">{fluidEnabled ? "ON" : "OFF"}</RevealText>
               </span>
             </button>
 
@@ -86,10 +88,10 @@ export function Header({
               aria-controls="krysna-menu-overlay"
               className={`flash-btn flex items-center gap-2.5 px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold tracking-wide uppercase transition-colors ${
                 menuOpen
-                  ? "bg-[#0B0F10] text-[#F3F4F1]"
+                  ? "border border-[#F3F4F1]/70 bg-[#0B0F10] text-[#F3F4F1]"
                   : tone === "light"
-                  ? "bg-[#0B0F10] text-[#F3F4F1] hover:bg-[#10B981] hover:text-[#0B0F10]"
-                  : "bg-[#F3F4F1] text-[#0B0F10] hover:bg-[#10B981] hover:text-[#0B0F10]"
+                  ? "border border-[#F3F4F1]/70 bg-[#0B0F10] text-[#F3F4F1] hover:bg-[#10B981] hover:text-[#0B0F10]"
+                  : "border border-[#0B0F10]/70 bg-[#F3F4F1] text-[#0B0F10] hover:bg-[#10B981] hover:text-[#0B0F10]"
               }`}
             >
               <span className="hidden sm:inline">{menuOpen ? "Close" : "Menu"}</span>
@@ -110,8 +112,8 @@ export function Header({
             : "opacity-0 translate-y-4 pointer-events-none"
         } ${
           isLightSection
-            ? "bg-[#0B0F10] text-[#F3F4F1] hover:bg-[#10B981] hover:text-[#0B0F10]"
-            : "bg-[#F3F4F1] text-[#0B0F10] hover:bg-[#10B981] hover:text-[#0B0F10]"
+            ? "border border-[#F3F4F1]/70 bg-[#0B0F10] text-[#F3F4F1] hover:bg-[#10B981] hover:text-[#0B0F10]"
+            : "border border-[#0B0F10]/70 bg-[#F3F4F1] text-[#0B0F10] hover:bg-[#10B981] hover:text-[#0B0F10]"
         }`}
       >
         <Mail className="w-5 h-5" />

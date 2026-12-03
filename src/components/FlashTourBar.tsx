@@ -2,6 +2,7 @@
 
 import React from "react";
 import { RotateCcw, Square } from "lucide-react";
+import { RevealText } from "./RevealText";
 
 interface FlashTourBarProps {
   status: "idle" | "running" | "finished";
@@ -30,8 +31,12 @@ export function FlashTourBar({
             <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse shrink-0" />
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-[#F3F4F1]/80 mb-1">
-                <span className="truncate">{currentLabel}</span>
-                <span>{Math.round(progress * 100)}%</span>
+                <RevealText fluidTextColor="white" className="truncate">
+                  {currentLabel}
+                </RevealText>
+                <RevealText fluidTextColor="white">
+                  {Math.round(progress * 100)}%
+                </RevealText>
               </div>
               <div className="h-1 w-full bg-[#F3F4F1]/15 rounded-full overflow-hidden">
                 <div
@@ -44,7 +49,7 @@ export function FlashTourBar({
           <button
             type="button"
             onClick={onStop}
-            className="flash-btn shrink-0 inline-flex items-center gap-1.5 bg-[#F3F4F1] text-[#0B0F10] hover:bg-[#10B981] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider"
+            className="flash-btn shrink-0 inline-flex items-center gap-1.5 border border-[#0B0F10]/30 bg-[#F3F4F1] text-[#0B0F10] hover:bg-[#10B981] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider"
           >
             <Square className="w-3 h-3 fill-current" />
             Stop Tour
@@ -52,14 +57,14 @@ export function FlashTourBar({
         </div>
       ) : (
         <div className="bg-[#0B0F10]/95 backdrop-blur-md border border-[#10B981]/50 text-[#F3F4F1] rounded-2xl px-5 py-3.5 shadow-2xl flex items-center justify-between gap-4">
-          <p className="text-xs sm:text-sm font-medium text-[#F3F4F1]/90">
+          <RevealText as="p" fluidTextColor="white" className="text-xs sm:text-sm font-medium text-[#F3F4F1]/90">
             Too fast? Scroll through at your own pace.
-          </p>
+          </RevealText>
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={onRestart}
-              className="flash-btn inline-flex items-center gap-1.5 bg-[#10B981] text-[#0B0F10] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider"
+              className="flash-btn inline-flex items-center gap-1.5 border border-[#F3F4F1]/55 bg-[#10B981] text-[#0B0F10] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Replay
@@ -69,7 +74,7 @@ export function FlashTourBar({
               onClick={onDismiss}
               className="text-xs font-mono uppercase text-[#F3F4F1]/60 hover:text-[#F3F4F1] px-2 py-1"
             >
-              Close
+              <RevealText fluidTextColor="white">Close</RevealText>
             </button>
           </div>
         </div>

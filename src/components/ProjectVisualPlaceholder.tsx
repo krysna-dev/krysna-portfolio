@@ -1,5 +1,6 @@
 import React from "react";
 import { ProjectItem } from "@/data/portfolio";
+import { RevealText } from "./RevealText";
 
 interface Props {
   type: ProjectItem["visualType"];
@@ -15,7 +16,7 @@ export function ProjectVisualPlaceholder({ type }: Props) {
       return (
         <div className="w-full h-full bg-[#0B0F10] text-[#F3F4F1] p-4 flex flex-col justify-between font-mono text-[10px]">
           <div className="flex items-center justify-between text-[#F3F4F1]/55">
-            <span>RETAIL_COHORT_DIAGNOSTICS.R</span>
+            <RevealText fluidReveal={false}>RETAIL_COHORT_DIAGNOSTICS.R</RevealText>
             <span className="text-[#10B981]">$402.0M</span>
           </div>
           <div className="space-y-2.5 my-auto py-2">
@@ -31,7 +32,7 @@ export function ProjectVisualPlaceholder({ type }: Props) {
             <div>
               <div className="flex justify-between mb-1">
                 <span>Regular Tier Satisfaction</span>
-                <span className="text-[#F3F4F1]/75">60.8%</span>
+                <RevealText fluidReveal={false} className="text-[#F3F4F1]/75">60.8%</RevealText>
               </div>
               <div className="h-2 bg-[#F3F4F1]/10 rounded-sm overflow-hidden">
                 <div className="h-full w-[60.8%] bg-[#F3F4F1]/75" />
@@ -40,16 +41,16 @@ export function ProjectVisualPlaceholder({ type }: Props) {
             <div>
               <div className="flex justify-between mb-1">
                 <span>Debit Card Satisfaction</span>
-                <span className="text-[#F3F4F1]/55">60.1%</span>
+                <RevealText fluidReveal={false} className="text-[#F3F4F1]/55">60.1%</RevealText>
               </div>
               <div className="h-2 bg-[#F3F4F1]/10 rounded-sm overflow-hidden">
                 <div className="h-full w-[60.1%] bg-[#F3F4F1]/45" />
               </div>
             </div>
           </div>
-          <div className="flex justify-between text-[#F3F4F1]/50 border-t border-[#F3F4F1]/10 pt-2">
-            <span>293,905 VERIFIED</span>
-            <span>86,485 CUSTOMERS</span>
+          <div className="flex justify-between border-t border-[#F3F4F1]/10 pt-2">
+            <RevealText fluidReveal={false} className="text-[#F3F4F1]/50">293,905 VERIFIED</RevealText>
+            <RevealText fluidReveal={false} className="text-[#F3F4F1]/50">86,485 CUSTOMERS</RevealText>
           </div>
         </div>
       );
@@ -58,7 +59,7 @@ export function ProjectVisualPlaceholder({ type }: Props) {
       return (
         <div className="w-full h-full bg-[#0B0F10] text-[#F3F4F1] p-4 flex flex-col justify-between font-mono text-[10px]">
           <div className="flex items-center justify-between">
-            <span className="text-[#F3F4F1]/55">SAUCEDEMO_QA_SUITE</span>
+            <RevealText fluidReveal={false} className="text-[#F3F4F1]/55">SAUCEDEMO_QA_SUITE</RevealText>
             <span className="px-1.5 py-0.5 bg-[#F3F4F1] text-[#0B0F10] font-bold">NO-GO</span>
           </div>
           <div className="grid grid-cols-6 gap-1.5 my-auto py-2">
@@ -78,8 +79,8 @@ export function ProjectVisualPlaceholder({ type }: Props) {
               );
             })}
           </div>
-          <div className="flex justify-between text-[#F3F4F1]/65 border-t border-[#F3F4F1]/10 pt-2">
-            <span>28 / 36 PASSED (77.8%)</span>
+          <div className="flex justify-between border-t border-[#F3F4F1]/10 pt-2">
+            <RevealText fluidReveal={false} className="text-[#F3F4F1]/65">28 / 36 PASSED (77.8%)</RevealText>
             <span className="text-[#10B981]">9 BUGS LOGGED</span>
           </div>
         </div>
@@ -89,7 +90,7 @@ export function ProjectVisualPlaceholder({ type }: Props) {
       return (
         <div className="w-full h-full bg-[#0B0F10] text-[#F3F4F1] p-4 flex flex-col justify-between font-mono text-[10px]">
           <div className="flex items-center justify-between text-[#F3F4F1]/55">
-            <span>NBA_2025_26_ROTATION.PY</span>
+            <RevealText fluidReveal={false}>NBA_2025_26_ROTATION.PY</RevealText>
             <span className="text-[#10B981]">N = 350</span>
           </div>
           <div className="relative h-24 border-l border-b border-[#F3F4F1]/25 my-auto flex items-end justify-between px-2 pt-3 gap-1.5">
@@ -102,9 +103,9 @@ export function ProjectVisualPlaceholder({ type }: Props) {
               </div>
             ))}
           </div>
-          <div className="flex justify-between text-[#F3F4F1]/55 border-t border-[#F3F4F1]/10 pt-2">
-            <span>PPM · AST/TO · TS%</span>
-            <span>PANDAS + MATPLOTLIB</span>
+          <div className="flex justify-between border-t border-[#F3F4F1]/10 pt-2">
+            <RevealText fluidReveal={false} className="text-[#F3F4F1]/55">PPM · AST/TO · TS%</RevealText>
+            <RevealText fluidReveal={false} className="text-[#F3F4F1]/55">PANDAS + MATPLOTLIB</RevealText>
           </div>
         </div>
       );
@@ -122,7 +123,7 @@ export function ProjectVisualPlaceholder({ type }: Props) {
                 />
               ))}
             </div>
-            <div className="text-[8px] text-[#F3F4F1]/60 text-center">SCAN → ORDER</div>
+            <RevealText fluidReveal={false} className="text-[8px] text-[#F3F4F1]/60 text-center">SCAN → ORDER</RevealText>
           </div>
           <div className="flex-1 h-full flex flex-col justify-between py-1">
             <div className="space-y-1.5">
@@ -147,7 +148,7 @@ export function ProjectVisualPlaceholder({ type }: Props) {
       return (
         <div className="w-full h-full bg-[#0B0F10] text-[#F3F4F1] p-4 flex flex-col justify-between font-mono text-[10px]">
           <div className="flex items-center justify-between text-[#F3F4F1]/55">
-            <span>U19_CAMPAIGN_SHEET</span>
+            <RevealText fluidReveal={false}>U19_CAMPAIGN_SHEET</RevealText>
             <span className="text-[#10B981]">3 PLATFORMS</span>
           </div>
           <div className="border border-[#F3F4F1]/15 rounded overflow-hidden my-auto">
@@ -165,13 +166,13 @@ export function ProjectVisualPlaceholder({ type }: Props) {
                 key={f}
                 className="grid grid-cols-3 px-2.5 py-1.5 border-t border-[#F3F4F1]/10 text-[9px]"
               >
-                <span className="text-[#F3F4F1]/75">{f}</span>
+                <RevealText fluidReveal={false} className="text-[#F3F4F1]/75">{f}</RevealText>
                 <span>{m}</span>
                 <span className="text-right text-[#10B981]">{s}</span>
               </div>
             ))}
           </div>
-          <div className="text-[#F3F4F1]/50">GOOGLE SHEETS AUTOMATION</div>
+          <RevealText fluidReveal={false} as="div" className="text-[#F3F4F1]/50">GOOGLE SHEETS AUTOMATION</RevealText>
         </div>
       );
 
@@ -179,7 +180,7 @@ export function ProjectVisualPlaceholder({ type }: Props) {
       return (
         <div className="w-full h-full bg-[#0B0F10] text-[#F3F4F1] p-4 flex flex-col justify-between font-mono text-[10px]">
           <div className="flex items-center justify-between text-[#F3F4F1]/55">
-            <span>CAMPUSMATE.APP</span>
+            <RevealText fluidReveal={false}>CAMPUSMATE.APP</RevealText>
             <span className="text-[#10B981]">5 MODULES</span>
           </div>
           <div className="grid grid-cols-2 gap-2 my-auto py-1">
@@ -189,13 +190,19 @@ export function ProjectVisualPlaceholder({ type }: Props) {
                 className="rounded border border-[#F3F4F1]/15 bg-[#F3F4F1]/[0.03] px-2.5 py-2.5 flex items-center justify-between"
               >
                 <span className="truncate">{mod}</span>
-                <span className={idx === 0 ? "text-[#10B981]" : "text-[#F3F4F1]/40"}>0{idx + 1}</span>
+                {idx === 0 ? (
+                  <span className="text-[#10B981]">0{idx + 1}</span>
+                ) : (
+                  <RevealText fluidReveal={false} className="text-[#F3F4F1]/40">
+                    0{idx + 1}
+                  </RevealText>
+                )}
               </div>
             ))}
           </div>
-          <div className="flex justify-between text-[#F3F4F1]/50 border-t border-[#F3F4F1]/10 pt-2">
-            <span>SEMANTIC HTML + CSS + JS</span>
-            <span>STUDENT UX</span>
+          <div className="flex justify-between border-t border-[#F3F4F1]/10 pt-2">
+            <RevealText fluidReveal={false} className="text-[#F3F4F1]/50">SEMANTIC HTML + CSS + JS</RevealText>
+            <RevealText fluidReveal={false} className="text-[#F3F4F1]/50">STUDENT UX</RevealText>
           </div>
         </div>
       );
