@@ -9,6 +9,7 @@ import {
   SITE_CONFIG,
   TESTIMONIALS,
 } from "@/data/portfolio";
+import { RevealText } from "./RevealText";
 
 type ExpFilter = "all" | ExperienceItem["type"];
 
@@ -36,12 +37,18 @@ export function TrackRecordSection() {
         <div>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#10B981] font-semibold mb-4">
+              <RevealText
+                as="p"
+                className="font-mono text-xs uppercase tracking-[0.22em] text-[#10B981] font-semibold mb-4"
+              >
                 {SITE_CONFIG.copy.trackRecordEyebrow}
-              </p>
-              <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.06] tracking-tight text-[#F3F4F1]">
+              </RevealText>
+              <RevealText
+                as="h2"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.06] tracking-tight text-[#F3F4F1]"
+              >
                 {SITE_CONFIG.copy.trackRecordHeadline}
-              </h2>
+              </RevealText>
             </div>
 
             <div className="flex flex-wrap gap-2">
@@ -76,16 +83,23 @@ export function TrackRecordSection() {
                 className="py-6 sm:py-7 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-start"
               >
                 <div className="lg:col-span-3 font-mono text-xs uppercase tracking-wider text-[#F3F4F1]/55">
-                  <div>{item.period}</div>
-                  <div className="text-[#10B981] mt-1">{item.location}</div>
+                  <RevealText as="div">{item.period}</RevealText>
+                  <RevealText as="div" className="text-[#10B981] mt-1">{item.location}</RevealText>
                 </div>
                 <div className="lg:col-span-4">
-                  <h3 className="text-lg sm:text-xl font-bold text-[#F3F4F1]">{item.role}</h3>
-                  <p className="text-sm text-[#F3F4F1]/70 mt-0.5">{item.organization}</p>
+                  <RevealText as="h3" className="text-lg sm:text-xl font-bold text-[#F3F4F1]">
+                    {item.role}
+                  </RevealText>
+                  <RevealText as="p" className="text-sm text-[#F3F4F1]/70 mt-0.5">
+                    {item.organization}
+                  </RevealText>
                 </div>
-                <p className="lg:col-span-5 text-sm sm:text-base text-[#F3F4F1]/75 leading-relaxed">
+                <RevealText
+                  as="p"
+                  className="lg:col-span-5 text-sm sm:text-base text-[#F3F4F1]/75 leading-relaxed"
+                >
                   {item.summary}
-                </p>
+                </RevealText>
               </div>
             ))}
           </div>
@@ -108,20 +122,26 @@ export function TrackRecordSection() {
                 target="_blank"
                 rel="noreferrer"
                 data-cursor="VERIFY"
-                className="group rounded-2xl border border-[#F3F4F1]/12 bg-[#0B0F10]/80 p-5 sm:p-6 flex flex-col justify-between gap-5 hover:border-[#10B981]/60 transition-colors"
+                className="group rounded-2xl border border-[#F3F4F1]/12 bg-transparent p-5 sm:p-6 flex flex-col justify-between gap-5 hover:border-[#10B981]/60 transition-colors"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#10B981]">
                       <ShieldCheck className="w-3.5 h-3.5" />
-                      Verified
+                      <RevealText>Verified</RevealText>
                     </span>
                     {cert.date && (
-                      <span className="font-mono text-[11px] text-[#F3F4F1]/50">{cert.date}</span>
+                      <RevealText className="font-mono text-[11px] text-[#F3F4F1]/50">
+                        {cert.date}
+                      </RevealText>
                     )}
                   </div>
-                  <h4 className="text-lg font-bold text-[#F3F4F1] leading-snug">{cert.title}</h4>
-                  <p className="text-xs text-[#F3F4F1]/60 mt-1">{cert.issuer}</p>
+                  <RevealText as="h4" className="text-lg font-bold text-[#F3F4F1] leading-snug">
+                    {cert.title}
+                  </RevealText>
+                  <RevealText as="p" className="text-xs text-[#F3F4F1]/60 mt-1">
+                    {cert.issuer}
+                  </RevealText>
                 </div>
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#F3F4F1]/80 group-hover:text-[#10B981] transition-colors">
                   Inspect Credential
@@ -159,23 +179,31 @@ export function TrackRecordSection() {
               return (
                 <article
                   key={t.id}
-                  className="rounded-2xl border border-[#F3F4F1]/12 bg-[#0B0F10]/85 p-6 sm:p-8 flex flex-col justify-between gap-6"
+                  className="rounded-2xl border border-[#F3F4F1]/12 bg-transparent p-6 sm:p-8 flex flex-col justify-between gap-6"
                 >
                   <div>
-                    <div className="font-mono text-[11px] uppercase tracking-wider text-[#10B981] mb-4">
+                    <RevealText
+                      as="div"
+                      className="font-mono text-[11px] uppercase tracking-wider text-[#10B981] mb-4"
+                    >
                       {t.context}
-                    </div>
-                    <blockquote className="text-base sm:text-lg text-[#F3F4F1]/90 leading-relaxed font-normal">
-                      “{isExpanded ? t.fullQuote : t.excerpt}”
-                    </blockquote>
+                    </RevealText>
+                    <RevealText
+                      as="blockquote"
+                      className="text-base sm:text-lg text-[#F3F4F1]/90 leading-relaxed font-normal"
+                    >
+                      {`“${isExpanded ? t.fullQuote : t.excerpt}”`}
+                    </RevealText>
                   </div>
 
                   <div className="pt-5 border-t border-[#F3F4F1]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                      <div className="font-bold text-[#F3F4F1]">{t.name}</div>
-                      <div className="text-xs text-[#F3F4F1]/60 leading-relaxed mt-0.5">
+                      <RevealText as="div" className="font-bold text-[#F3F4F1]">
+                        {t.name}
+                      </RevealText>
+                      <RevealText as="div" className="text-xs text-[#F3F4F1]/60 leading-relaxed mt-0.5">
                         {t.role}
-                      </div>
+                      </RevealText>
                     </div>
 
                     <div className="flex items-center gap-3 shrink-0">

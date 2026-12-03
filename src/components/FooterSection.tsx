@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowUpRight, Check, Copy, Mail, MapPin, Phone } from "lucide-react";
-import { KrysnaWordmark } from "./BrandMarks";
+import { ArrowUpRight, Check, Copy, Mail, MapPin } from "lucide-react";
+import { KrysnaWordmark } from "./Brand";
 import { SITE_CONFIG } from "@/data/portfolio";
+import { RevealText } from "./RevealText";
 
 interface FooterSectionProps {
   onNavigateSection: (id: string) => void;
@@ -34,12 +35,18 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
       <div className="relative z-10 max-w-[1440px] mx-auto">
         {/* Closing Footer CTA Block */}
         <div className="max-w-4xl mb-20 sm:mb-28">
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#10B981] font-semibold mb-4">
+          <RevealText
+            as="p"
+            className="font-mono text-xs uppercase tracking-[0.22em] text-[#10B981] font-semibold mb-4"
+          >
             Ready when you are
-          </p>
-          <h2 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.06] tracking-tight text-[#F3F4F1] mb-8">
+          </RevealText>
+          <RevealText
+            as="h2"
+            className="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.06] tracking-tight text-[#F3F4F1] mb-8"
+          >
             {SITE_CONFIG.copy.footerHeadline}
-          </h2>
+          </RevealText>
 
           <div className="flex flex-wrap items-center gap-3.5">
             <a
@@ -56,17 +63,17 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
               type="button"
               onClick={handleCopyEmail}
               data-cursor="COPY"
-              className="flash-btn inline-flex items-center gap-2.5 border border-[#F3F4F1]/25 bg-[#0B0F10]/70 text-[#F3F4F1] hover:border-[#10B981] px-6 py-4 text-sm sm:text-base font-semibold"
+              className="flash-btn inline-flex items-center gap-2.5 border border-[#F3F4F1]/25 bg-transparent text-[#F3F4F1] hover:border-[#10B981] px-6 py-4 text-sm sm:text-base font-semibold"
             >
               {copied ? (
                 <>
                   <Check className="w-4 h-4 text-[#10B981]" />
-                  <span>Copied: {SITE_CONFIG.email}</span>
+                  <RevealText>Copied: {SITE_CONFIG.email}</RevealText>
                 </>
               ) : (
                 <>
                   <Copy className="w-4 h-4 text-[#10B981]" />
-                  <span>Copy {SITE_CONFIG.email}</span>
+                  <RevealText>Copy {SITE_CONFIG.email}</RevealText>
                 </>
               )}
             </button>
@@ -120,13 +127,6 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
               >
                 <Mail className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
                 {SITE_CONFIG.email}
-              </a>
-              <a
-                href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, "")}`}
-                className="flex items-center gap-2 hover:text-[#10B981] transition-colors"
-              >
-                <Phone className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
-                {SITE_CONFIG.phone}
               </a>
               <div className="flex items-center gap-2 text-[#F3F4F1]/60">
                 <MapPin className="w-3.5 h-3.5 text-[#10B981] shrink-0" />

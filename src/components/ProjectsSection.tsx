@@ -4,12 +4,18 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, X } from "lucide-react";
 import { CapabilityCategory, PROJECTS, ProjectItem, SITE_CONFIG } from "@/data/portfolio";
 import { ProjectVisualPlaceholder } from "./ProjectVisualPlaceholder";
+import { RevealText } from "./RevealText";
 
 interface ProjectsSectionProps {
   activeFilter: "All" | CapabilityCategory;
   onFilterChange: (cat: "All" | CapabilityCategory) => void;
   onSectionLightChange?: (isLight: boolean) => void;
+  /** Called when the case-study modal opens/closes so the page can pause smooth scroll. */
+  onModalOpenChange?: (open: boolean) => void;
 }
+
+// Scroll distance (in viewport-heights) the horizontal track holds at translateX(0) before panning
+const HOLD_VH = 25;
 
 const FILTERS: ("All" | CapabilityCategory)[] = ["All", "Data & BI", "Manual QA", "UI & Web"];
 
@@ -17,9 +23,11 @@ export function ProjectsSection({
   activeFilter,
   onFilterChange,
   onSectionLightChange,
+  onModalOpenChange,
 }: ProjectsSectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
+  const modalScrollRef = useRef<HTMLDivElement | null>(null);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [translateX, setTranslateX] = useState(0);
   const [maxScrollX, setMaxScrollX] = useState(0);
@@ -42,11 +50,18 @@ export function ProjectsSection({
       onSectionLightChange?.(isCurrentlyLight);
 
       if (window.innerWidth >= 1024 && track) {
-        const overflow = Math.max(0, track.scrollWidth - window.innerWidth + 96);
+        // Distance needed so the last card's right edge lands exactly on the right page margin (48px,
+        // mirroring the left margin) — measured from the card itself, so it holds across browsers.
+        const lastCard = track.lastElementChild as HTMLElement | null;
+        const contentEnd = lastCard ? lastCard.offsetLeft + lastCard.offsetWidth : track.scrollWidth;
+        const overflow = Math.max(0, contentEnd + 48 - window.innerWidth);
         setMaxScrollX(overflow);
 
+        // Initial hold: the track stays at translateX(0) for HOLD_VH of scroll so card 1 can be read.
+        const hold = window.innerHeight * (HOLD_VH / 100);
         const scrollableDist = Math.max(1, section.offsetHeight - window.innerHeight);
-        const rawProgress = Math.min(1, Math.max(0, -rect.top / scrollableDist));
+        const travelDist = Math.max(1, scrollableDist - hold);
+        const rawProgress = Math.min(1, Math.max(0, (-rect.top - hold) / travelDist));
         setTranslateX(-rawProgress * overflow);
       } else {
         setMaxScrollX(0);
@@ -57,19 +72,61 @@ export function ProjectsSection({
     updateMetrics();
     window.addEventListener("scroll", updateMetrics, { passive: true });
     window.addEventListener("resize", updateMetrics);
+
+    // Recalculate whenever the track's layout changes (fonts, filter change, wrapping, images)
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(updateMetrics) : null;
+    if (trackRef.current) ro?.observe(trackRef.current);
+    if (sectionRef.current) ro?.observe(sectionRef.current);
+    let cancelled = false;
+    document.fonts?.ready.then(() => {
+      if (!cancelled) updateMetrics();
+    });
+
     return () => {
+      cancelled = true;
+      ro?.disconnect();
       window.removeEventListener("scroll", updateMetrics);
       window.removeEventListener("resize", updateMetrics);
     };
   }, [filteredProjects.length, onSectionLightChange]);
 
+  // Case-study modal: lock background scroll, pause smooth scroll, Esc to close, restore scroll on close
   useEffect(() => {
+    if (!selectedProject) return;
+
+    const scrollY = window.scrollY;
+    const html = document.documentElement;
+    const body = document.body;
+    const prev = {
+      htmlOverflow: html.style.overflow,
+      bodyOverflow: body.style.overflow,
+      bodyPaddingRight: body.style.paddingRight,
+    };
+    // Compensate for the vanishing scrollbar so the page does not shift sideways
+    const scrollbarWidth = window.innerWidth - html.clientWidth;
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    if (scrollbarWidth > 0) body.style.paddingRight = `${scrollbarWidth}px`;
+    onModalOpenChange?.(true);
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setSelectedProject(null);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
+
+    // Focus the scroll container so arrows / PageUp / PageDown / Space scroll it
+    const focusTimer = window.setTimeout(() => modalScrollRef.current?.focus({ preventScroll: true }), 0);
+
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener("keydown", onKey);
+      html.style.overflow = prev.htmlOverflow;
+      body.style.overflow = prev.bodyOverflow;
+      body.style.paddingRight = prev.bodyPaddingRight;
+      onModalOpenChange?.(false);
+      window.scrollTo(0, scrollY); // exact previous position
+    };
+  }, [selectedProject, onModalOpenChange]);
 
   const nudgeScroll = (dir: -1 | 1) => {
     window.scrollBy({
@@ -80,7 +137,7 @@ export function ProjectsSection({
 
   // Compute tall scroll container height on desktop proportional to number of cards
   const desktopHeightStyle =
-    filteredProjects.length > 2 ? `${100 + filteredProjects.length * 42}vh` : "auto";
+    filteredProjects.length > 2 ? `${100 + HOLD_VH + filteredProjects.length * 42}vh` : "auto";
 
   return (
     <>
@@ -95,17 +152,23 @@ export function ProjectsSection({
         <div aria-hidden="true" className="absolute inset-0 bg-[#F3F4F1] z-[1]" />
 
         {/* Desktop Sticky Horizontal Track + Mobile Responsive Grid (at z-10 above fluid canvas) */}
-        <div className="relative z-10 lg:sticky lg:top-0 lg:min-h-screen flex flex-col justify-between py-20 sm:py-24 overflow-hidden">
+        <div className="projects-pin relative z-10 lg:sticky lg:top-0 lg:min-h-screen flex flex-col justify-between py-20 sm:py-24 overflow-hidden">
           <div className="max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12">
             {/* Section Header & Filters */}
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+            <div className="projects-head flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#0D9468] font-semibold mb-3">
+                <RevealText
+                  as="p"
+                  className="font-mono text-xs uppercase tracking-[0.22em] text-[#0D9468] font-semibold mb-3"
+                >
                   {SITE_CONFIG.copy.projectsEyebrow}
-                </p>
-                <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.05] tracking-tight max-w-2xl">
+                </RevealText>
+                <RevealText
+                  as="h2"
+                  className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.05] tracking-tight max-w-2xl"
+                >
                   {SITE_CONFIG.copy.projectsHeadline}
-                </h2>
+                </RevealText>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
@@ -163,8 +226,7 @@ export function ProjectsSection({
               {filteredProjects.map((project) => (
                 <article
                   key={project.slug}
-                  data-cursor="VIEW"
-                  className="group relative lg:w-[440px] xl:w-[470px] shrink-0 rounded-2xl border border-[#0B0F10]/12 bg-[#F3F4F1]/90 backdrop-blur-sm p-5 sm:p-6 flex flex-col justify-between transition-colors duration-300 hover:border-[#0B0F10]/40"
+                  className="projects-card group relative lg:w-[440px] xl:w-[470px] shrink-0 rounded-2xl border border-[#0B0F10]/10 bg-[#FAFAF8] shadow-[0_14px_38px_-20px_rgba(11,15,16,0.18)] p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:border-[#0B0F10]/30 hover:shadow-[0_22px_48px_-18px_rgba(11,15,16,0.24)] hover:-translate-y-1"
                 >
                   <div>
                     {/* Top Index + Tilted Stamp (weflash.studio GEFLASHT motif) */}
@@ -181,7 +243,9 @@ export function ProjectsSection({
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
-                      className="w-full h-44 sm:h-48 rounded-xl overflow-hidden border border-[#0B0F10]/12 mb-5 text-left block group-hover:scale-[1.01] transition-transform duration-300"
+                      data-cursor="VIEW"
+                      aria-label={`Open case breakdown: ${project.title}`}
+                      className="projects-card-img w-full h-44 sm:h-48 rounded-xl overflow-hidden border border-[#0B0F10]/12 mb-5 text-left block group-hover:scale-[1.01] transition-transform duration-300"
                     >
                       <ProjectVisualPlaceholder type={project.visualType} />
                     </button>
@@ -189,7 +253,7 @@ export function ProjectsSection({
                     <h3 className="text-xl sm:text-2xl font-bold leading-snug tracking-tight mb-2">
                       {project.title}
                     </h3>
-                    <p className="text-sm text-[#0B0F10]/75 leading-relaxed mb-5">
+                    <p className="projects-card-desc text-sm text-[#0B0F10]/75 leading-relaxed mb-5">
                       {project.outcome}
                     </p>
                   </div>
@@ -234,8 +298,7 @@ export function ProjectsSection({
           </div>
 
           {/* Bottom Scroll Cue on Desktop */}
-          <div className="hidden lg:flex max-w-[1440px] w-full mx-auto px-12 pt-6 items-center justify-between font-mono text-xs uppercase tracking-widest text-[#0B0F10]/45">
-            <span>Showing {filteredProjects.length} of {PROJECTS.length} documented builds</span>
+          <div className="projects-cue hidden lg:flex max-w-[1440px] w-full mx-auto px-12 pt-6 items-center justify-end font-mono text-xs uppercase tracking-widest text-[#0B0F10]/45">
             <span>Scroll to pan case studies →</span>
           </div>
         </div>
@@ -251,7 +314,10 @@ export function ProjectsSection({
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="w-full max-w-2xl rounded-2xl bg-[#F3F4F1] text-[#0B0F10] border border-[#0B0F10]/15 p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto"
+            ref={modalScrollRef}
+            tabIndex={-1}
+            data-lenis-prevent
+            className="w-full max-w-2xl rounded-2xl bg-[#F3F4F1] text-[#0B0F10] border border-[#0B0F10]/15 p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto overscroll-contain outline-none"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 mb-6">

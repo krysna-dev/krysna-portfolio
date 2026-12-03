@@ -189,3 +189,64 @@ body {
     transition: none;
   }
 }
+
+/* Pixel-locked contrast-colour text reveal driven by the WebGL fluid mask */
+.fluid-reveal-host {
+  position: relative;
+}
+
+.fluid-reveal-copy {
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  font: inherit;
+  font-kerning: inherit;
+  font-variant-ligatures: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-transform: inherit;
+  text-align: inherit;
+  white-space: inherit;
+  word-spacing: inherit;
+  text-rendering: inherit;
+  color: #0B0F10;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  opacity: 0;
+  visibility: hidden;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: var(--fluid-vw, 100vw) var(--fluid-vh, 100vh);
+  mask-size: var(--fluid-vw, 100vw) var(--fluid-vh, 100vh);
+  -webkit-mask-position: var(--mx, -9999px) var(--my, -9999px);
+  mask-position: var(--mx, -9999px) var(--my, -9999px);
+  -webkit-mask-image: var(--fluid-mask, linear-gradient(transparent, transparent));
+  mask-image: var(--fluid-mask, linear-gradient(transparent, transparent));
+}
+
+[data-tone="light"] .fluid-reveal-copy {
+  color: #F3F4F1;
+}
+
+html.fluid-reveal-active .fluid-reveal-copy {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .fluid-reveal-copy {
+    display: none !important;
+  }
+}
+
+/* Pinned case-study track: keep card 1 fully visible on short desktop viewports (e.g. 1366x768).
+   Selectors are doubled-up so they beat Tailwind's responsive utilities (sm:py-24, sm:h-48, ...). */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .projects-pin.projects-pin { padding-top: 5rem; padding-bottom: 1rem; }
+  .projects-pin .projects-head { margin-bottom: 1rem; }
+  .projects-pin .projects-card { padding: 1rem 1.25rem; }
+  .projects-pin .projects-card-img { height: 5.5rem; margin-bottom: 0.625rem; }
+  .projects-pin .projects-card-desc { margin-bottom: 0.625rem; }
+  .projects-pin .projects-cue { padding-top: 0.5rem; }
+}

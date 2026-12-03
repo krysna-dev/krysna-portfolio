@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { KMonogram, KrysnaWordmark } from "./BrandMarks";
+import { KMonogram, KrysnaWordmark } from "./Brand";
 
 interface PreloaderProps {
   onComplete?: () => void;
@@ -44,8 +44,16 @@ export function Preloader({ onComplete }: PreloaderProps) {
           phase === "dock" ? "scale-75 -translate-y-8" : "scale-100 translate-y-0"
         }`}
       >
-        <KMonogram tone="light" className="w-20 h-20 sm:w-24 sm:h-24" />
-        <KrysnaWordmark tone="light" className="h-5 sm:h-6 w-auto" />
+        <KMonogram
+          tone="light"
+          className="h-auto max-w-[60vw]"
+          style={{ width: "clamp(7.5rem, 5rem + 6vw, 10.5rem)" }}
+        />
+        <KrysnaWordmark
+          tone="light"
+          className="h-auto max-w-[80vw]"
+          style={{ width: "clamp(10rem, 6rem + 14vw, 18rem)" }}
+        />
       </div>
     </div>
   );

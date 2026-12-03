@@ -30,6 +30,10 @@ export function CustomCursor({ enabled, isLightSection }: CustomCursorProps) {
     document.documentElement.classList.add("has-custom-cursor");
 
     const target = { x: -100, y: -100 };
+    // Last known pointer position — used to re-evaluate the hovered element when content
+    // moves under a stationary pointer (scroll / wheel / smooth-scroll ticks).
+    const last = { x: -1, y: -1, has: false };
+    let reevalRaf = 0;
     const ring = { x: -100, y: -100 };
     let rafId = 0;
     let lastTime = performance.now();
@@ -67,9 +71,29 @@ export function CustomCursor({ enabled, isLightSection }: CustomCursorProps) {
       setLabel("");
     };
 
+    const resetCursorState = () => {
+      setMode("default");
+      setLabel("");
+    };
+
+    // Re-evaluate what is under the pointer without a pointer event (rAF-throttled).
+    const reevaluateUnderPointer = () => {
+      reevalRaf = 0;
+      if (!last.has) return;
+      const el = document.elementFromPoint(last.x, last.y);
+      updateCursorTargetState(el);
+    };
+    const scheduleReevaluate = () => {
+      if (reevalRaf || !last.has) return;
+      reevalRaf = requestAnimationFrame(reevaluateUnderPointer);
+    };
+
     const onPointerMove = (e: PointerEvent) => {
       target.x = e.clientX;
       target.y = e.clientY;
+      last.x = e.clientX;
+      last.y = e.clientY;
+      last.has = true;
       setVisible(true);
       updateCursorTargetState(e.target);
 
@@ -80,7 +104,15 @@ export function CustomCursor({ enabled, isLightSection }: CustomCursorProps) {
 
     const onPointerDown = () => setIsPressed(true);
     const onPointerUp = () => setIsPressed(false);
-    const onMouseLeave = () => setVisible(false);
+    const onMouseLeave = () => {
+      last.has = false;
+      setVisible(false);
+      resetCursorState();
+    };
+    // Fires when the pointer leaves any element; relatedTarget === null means it left the window.
+    const onPointerOut = (e: PointerEvent) => {
+      if (e.relatedTarget === null) onMouseLeave();
+    };
 
     const animate = (now: number) => {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
@@ -102,14 +134,26 @@ export function CustomCursor({ enabled, isLightSection }: CustomCursorProps) {
     window.addEventListener("pointerdown", onPointerDown, { passive: true });
     window.addEventListener("pointerup", onPointerUp, { passive: true });
     document.addEventListener("mouseleave", onMouseLeave);
+    window.addEventListener("pointerout", onPointerOut, { passive: true });
+    window.addEventListener("blur", onMouseLeave);
+    // Scroll (native + Lenis, which scrolls the window), wheel, and layout transforms
+    window.addEventListener("scroll", scheduleReevaluate, { passive: true });
+    window.addEventListener("wheel", scheduleReevaluate, { passive: true });
+    window.addEventListener("resize", scheduleReevaluate, { passive: true });
 
     return () => {
       cancelAnimationFrame(rafId);
+      cancelAnimationFrame(reevalRaf);
       document.documentElement.classList.remove("has-custom-cursor");
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointerup", onPointerUp);
       document.removeEventListener("mouseleave", onMouseLeave);
+      window.removeEventListener("pointerout", onPointerOut);
+      window.removeEventListener("blur", onMouseLeave);
+      window.removeEventListener("scroll", scheduleReevaluate);
+      window.removeEventListener("wheel", scheduleReevaluate);
+      window.removeEventListener("resize", scheduleReevaluate);
     };
   }, [enabled]);
 

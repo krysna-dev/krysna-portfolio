@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Droplets, Mail, Menu, X } from "lucide-react";
-import { KMonogram, KrysnaWordmark } from "./BrandMarks";
+import { KMonogram, KrysnaWordmark } from "./Brand";
 import { SITE_CONFIG } from "@/data/portfolio";
 
 interface HeaderProps {
@@ -43,8 +43,8 @@ export function Header({
             }`}
             aria-label="Scroll to top"
           >
-            <KMonogram tone={tone} className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" />
-            <KrysnaWordmark tone={tone} className="h-4 sm:h-[18px] w-auto hidden xs:block sm:block" />
+            <KMonogram tone={tone} className="h-8 sm:h-9 w-auto shrink-0" />
+            <KrysnaWordmark tone={tone} className="h-4 sm:h-[18px] w-auto hidden sm:block" />
           </button>
 
           {/* Right Controls: Fluid Cursor ON/OFF Toggle + Menu Pill */}

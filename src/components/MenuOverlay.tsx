@@ -13,8 +13,8 @@ interface MenuOverlayProps {
 }
 
 const NAV_LINKS = [
-  { id: "projects", label: "PROJECTS", hint: "06 Case Studies" },
-  { id: "capabilities", label: "CAPABILITIES", hint: "04 Lenses" },
+  { id: "projects", label: "PROJECTS", hint: "Case Studies" },
+  { id: "capabilities", label: "CAPABILITIES", hint: "Four Lenses" },
   { id: "track-record", label: "TRACK RECORD", hint: "Experience & Notes" },
   { id: "contact", label: "CONTACT", hint: "Kathmandu · Remote" },
 ];
@@ -112,7 +112,7 @@ export function MenuOverlay({
               </button>
             </div>
             <p className="text-xs text-[#0B0F10]/65">
-              {SITE_CONFIG.location} · {SITE_CONFIG.phone}
+              {SITE_CONFIG.location}
             </p>
           </div>
 

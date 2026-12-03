@@ -3,6 +3,7 @@
 import React, { useRef, useState } from "react";
 import { ArrowDownRight, Play } from "lucide-react";
 import { SITE_CONFIG } from "@/data/portfolio";
+import { RevealText } from "./RevealText";
 
 interface HeroSectionProps {
   onSeeReceipts: () => void;
@@ -43,7 +44,9 @@ export function HeroSection({ onSeeReceipts, onStartTour }: HeroSectionProps) {
         <div className="flex flex-wrap items-center gap-3 mb-6 sm:mb-8">
           <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#F3F4F1]/70">
             <span className="w-2 h-2 rounded-full bg-[#10B981]" />
-            {SITE_CONFIG.name} · BSc.IT ’27 · Kathmandu
+            <RevealText>
+              {SITE_CONFIG.name} · BSc.IT ’27 · Kathmandu
+            </RevealText>
           </span>
         </div>
 
@@ -53,14 +56,17 @@ export function HeroSection({ onSeeReceipts, onStartTour }: HeroSectionProps) {
         </h1>
 
         <div aria-hidden="true" className="space-y-1 sm:space-y-2 select-none">
-          <div className="text-[12vw] sm:text-[9.5vw] lg:text-[7.2rem] xl:text-[8.2rem] font-extrabold uppercase leading-[0.9] tracking-[-0.04em] text-[#F3F4F1]">
+          <RevealText
+            as="div"
+            className="text-[12vw] sm:text-[9.5vw] lg:text-[7.2rem] xl:text-[8.2rem] font-extrabold uppercase leading-[0.9] tracking-[-0.04em] text-[#F3F4F1]"
+          >
             {SITE_CONFIG.copy.heroLine1}
-          </div>
+          </RevealText>
 
           <div className="flex flex-wrap items-center gap-4 sm:gap-7">
-            <span className="text-[12vw] sm:text-[9.5vw] lg:text-[7.2rem] xl:text-[8.2rem] font-extrabold uppercase leading-[0.9] tracking-[-0.04em] text-[#F3F4F1]">
+            <RevealText className="text-[12vw] sm:text-[9.5vw] lg:text-[7.2rem] xl:text-[8.2rem] font-extrabold uppercase leading-[0.9] tracking-[-0.04em] text-[#F3F4F1]">
               {SITE_CONFIG.copy.heroLine2}
-            </span>
+            </RevealText>
 
             {/* Inline 3D Tiltable Interactive Evidence Card */}
             <div
@@ -103,16 +109,22 @@ export function HeroSection({ onSeeReceipts, onStartTour }: HeroSectionProps) {
             </div>
           </div>
 
-          <div className="text-[12vw] sm:text-[9.5vw] lg:text-[7.2rem] xl:text-[8.2rem] font-extrabold uppercase leading-[0.9] tracking-[-0.04em] text-[#10B981]">
+          <RevealText
+            as="div"
+            className="text-[12vw] sm:text-[9.5vw] lg:text-[7.2rem] xl:text-[8.2rem] font-extrabold uppercase leading-[0.9] tracking-[-0.04em] text-[#10B981]"
+          >
             {SITE_CONFIG.copy.heroLine3}
-          </div>
+          </RevealText>
         </div>
 
         {/* Bottom Hero Row: Positioning Intro + Dual CTAs */}
         <div className="mt-10 sm:mt-14 pt-8 border-t border-[#F3F4F1]/12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          <p className="lg:col-span-6 text-base sm:text-lg lg:text-xl text-[#F3F4F1]/82 leading-relaxed max-w-2xl">
+          <RevealText
+            as="p"
+            className="lg:col-span-6 text-base sm:text-lg lg:text-xl text-[#F3F4F1]/82 leading-relaxed max-w-2xl"
+          >
             {SITE_CONFIG.copy.heroIntro}
-          </p>
+          </RevealText>
 
           <div className="lg:col-span-6 flex flex-wrap items-center lg:justify-end gap-3.5">
             <button
@@ -129,10 +141,10 @@ export function HeroSection({ onSeeReceipts, onStartTour }: HeroSectionProps) {
               type="button"
               onClick={onStartTour}
               data-cursor="20S TOUR"
-              className="flash-btn flash-glint inline-flex items-center gap-2.5 border border-[#F3F4F1]/25 bg-[#0B0F10]/60 text-[#F3F4F1] hover:border-[#10B981] px-6 py-3.5 sm:py-4 text-sm sm:text-base font-semibold tracking-wide"
+              className="flash-btn flash-glint inline-flex items-center gap-2.5 border border-[#F3F4F1]/25 bg-transparent text-[#F3F4F1] hover:border-[#10B981] px-6 py-3.5 sm:py-4 text-sm sm:text-base font-semibold tracking-wide"
             >
               <Play className="w-3.5 h-3.5 fill-current text-[#10B981]" />
-              {SITE_CONFIG.copy.heroSecondaryCta}
+              <RevealText>{SITE_CONFIG.copy.heroSecondaryCta}</RevealText>
             </button>
           </div>
         </div>

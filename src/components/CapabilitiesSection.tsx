@@ -3,6 +3,7 @@
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
 import { CAPABILITIES, CapabilityCategory, SITE_CONFIG } from "@/data/portfolio";
+import { RevealText } from "./RevealText";
 
 interface CapabilitiesSectionProps {
   onSelectCategory?: (category: CapabilityCategory) => void;
@@ -19,24 +20,31 @@ export function CapabilitiesSection({ onSelectCategory }: CapabilitiesSectionPro
         {/* Header + Oversized Stacked Pillars (weflash.studio Services rhythm) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end mb-14 sm:mb-20">
           <div className="lg:col-span-6">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#10B981] font-semibold mb-4">
+            <RevealText
+              as="p"
+              className="font-mono text-xs uppercase tracking-[0.22em] text-[#10B981] font-semibold mb-4"
+            >
               {SITE_CONFIG.copy.capabilitiesEyebrow}
-            </p>
-            <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.06] tracking-tight text-[#F3F4F1]">
+            </RevealText>
+            <RevealText
+              as="h2"
+              className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.06] tracking-tight text-[#F3F4F1]"
+            >
               {SITE_CONFIG.copy.capabilitiesHeadline}
-            </h2>
+            </RevealText>
           </div>
 
           <div className="lg:col-span-6 flex flex-col lg:items-end justify-end select-none">
             {CAPABILITIES.map((cap, idx) => (
-              <div
+              <RevealText
                 key={cap.id}
+                as="div"
                 className={`text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold uppercase leading-[0.98] tracking-tight transition-colors ${
                   idx === 0 ? "text-[#10B981]" : "text-[#F3F4F1]/22 hover:text-[#F3F4F1]/80"
                 }`}
               >
                 {cap.title}
-              </div>
+              </RevealText>
             ))}
           </div>
         </div>
@@ -46,17 +54,17 @@ export function CapabilitiesSection({ onSelectCategory }: CapabilitiesSectionPro
           {CAPABILITIES.map((cap) => (
             <article
               key={cap.id}
-              className="group rounded-2xl border border-[#F3F4F1]/12 bg-[#0B0F10]/80 backdrop-blur-sm p-6 sm:p-8 flex flex-col justify-between transition-colors duration-300 hover:border-[#F3F4F1]/35 hover:bg-[#111719]/90"
+              className="group rounded-2xl border border-[#F3F4F1]/12 bg-transparent p-6 sm:p-8 flex flex-col justify-between transition-colors duration-300 hover:border-[#F3F4F1]/35"
             >
               <div>
                 <div className="flex items-center justify-between gap-4 mb-6">
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs font-bold text-[#10B981]">
+                    <RevealText className="font-mono text-xs font-bold text-[#10B981]">
                       {cap.number}
-                    </span>
-                    <span className="font-mono text-xs uppercase tracking-widest text-[#F3F4F1]/55">
+                    </RevealText>
+                    <RevealText className="font-mono text-xs uppercase tracking-widest text-[#F3F4F1]/55">
                       {cap.title}
-                    </span>
+                    </RevealText>
                   </div>
                   <button
                     type="button"
@@ -68,12 +76,18 @@ export function CapabilitiesSection({ onSelectCategory }: CapabilitiesSectionPro
                   </button>
                 </div>
 
-                <h3 className="text-xl sm:text-2xl font-bold leading-snug text-[#F3F4F1] mb-3">
+                <RevealText
+                  as="h3"
+                  className="text-xl sm:text-2xl font-bold leading-snug text-[#F3F4F1] mb-3"
+                >
                   {cap.headline}
-                </h3>
-                <p className="text-sm sm:text-base text-[#F3F4F1]/70 leading-relaxed mb-6">
+                </RevealText>
+                <RevealText
+                  as="p"
+                  className="text-sm sm:text-base text-[#F3F4F1]/70 leading-relaxed mb-6"
+                >
                   {cap.description}
-                </p>
+                </RevealText>
               </div>
 
               <div className="pt-5 border-t border-[#F3F4F1]/10 flex flex-wrap items-center justify-between gap-3">

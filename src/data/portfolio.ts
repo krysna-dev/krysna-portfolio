@@ -57,7 +57,6 @@ export const SITE_CONFIG = {
   name: "Krishna Bala Shrestha",
   handle: "krysna-dev",
   email: "krishnashrestha2006@gmail.com",
-  phone: "+977 9762874313",
   location: "Baluwatar, Kathmandu, Nepal",
   github: "https://github.com/krysna-dev",
   linkedin: "https://www.linkedin.com/in/krishna-bala-shrestha/",
@@ -105,7 +104,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "Data & BI",
     stamp: "AUDITED",
     outcome:
-      "Cleaned 302,010 raw rows → 293,905 verified orders ($402.0M revenue, $1,367.68 AOV, 64.9% satisfaction across 86,485 customers); uncovered an 11.8-pt satisfaction gap (Regular 60.8% vs. Premium 72.6%) and 8.4-pt Debit Card lag (60.1%, $102.2M sales).",
+      "Cleaned 302,010 rows into 293,905 verified orders; found an 11.8-pt satisfaction gap between Regular and Premium customers.",
     highlights: [
       "Deduplicated and validated 302,010 transactional records down to 293,905 clean orders.",
       "Segmented 86,485 unique customers across membership tiers and payment rails.",
@@ -128,7 +127,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "Manual QA",
     stamp: "NO-GO ISSUED",
     outcome:
-      "Authored Test Plan & 36 test cases across 6 personas; 77.8% pass rate (28/36); logged 9 defects (1 Critical, 2 High, 6 Medium) and issued a formal No-Go release summary.",
+      "36 test cases across 6 personas, 77.8% pass rate, 9 defects logged, and a formal No-Go release summary.",
     highlights: [
       "Structured end-to-end Test Plan covering auth, cart state, sorting, and checkout across 6 distinct user personas.",
       "Executed 36 deterministic test cases (28 passed, 8 blocked/failed) using Chrome DevTools for DOM & state inspection.",
@@ -151,7 +150,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "Data & BI",
     stamp: "VERIFIED",
     outcome:
-      "Cleaned 2025–26 NBA stats (582 → 350 rotation players); engineered Points per Minute, Assist-to-Turnover Ratio, and True Shooting % with Matplotlib charts.",
+      "Cleaned 2025–26 NBA stats (582 → 350 players); engineered Points per Minute, Assist-to-Turnover, and True Shooting %.",
     highlights: [
       "Filtered 582 league entries down to 350 qualifying rotation players to eliminate low-minute noise.",
       "Engineered composite efficiency metrics: Points per Minute (PPM), Assist-to-Turnover Ratio, and True Shooting % (TS%).",
@@ -197,7 +196,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "Data & BI",
     stamp: "AUTOMATED",
     outcome:
-      "Automated engagement workbook across 3 platforms using Pivot Tables, XLOOKUP, COUNTIFS, and SUMIFS to track reach, engagement rate, and MoM growth.",
+      "Automated workbook tracking reach, engagement rate, and MoM growth across 3 platforms.",
     highlights: [
       "Consolidated multi-channel social metrics across 3 platforms into a unified single-source workbook.",
       "Engineered dynamic formulas with XLOOKUP, COUNTIFS, SUMIFS, and Pivot Tables for zero-manual-math updates.",
@@ -220,7 +219,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "UI & Web",
     stamp: "SHIPPED",
     outcome:
-      "Web-based student guidance platform featuring college directories, mentor discovery, profiles, events, and academic resources.",
+      "Student guidance platform with college directories, mentor discovery, profiles, events, and resources.",
     highlights: [
       "Architected responsive college directory, mentor discovery, user profile, event listing, and resource views.",
       "Built clean semantic layouts and interactive DOM filtering using vanilla HTML, CSS, and JavaScript.",
@@ -244,7 +243,7 @@ export const CAPABILITIES: CapabilityPillar[] = [
     title: "AI & Prompting",
     headline: "Prompts that do real work, not party tricks.",
     description:
-      "Structured prompt systems, evaluation rubrics, and applied AI workflows that cut noise out of research, QA prep, and rapid prototyping.",
+      "Prompt systems and AI workflows for research and QA.",
     tools: ["Claude", "Claude Code", "Google AI Studio", "ChatGPT", "Gemini", "Output Evaluation"],
     accentStat: "Applied Workflows",
   },
@@ -254,7 +253,7 @@ export const CAPABILITIES: CapabilityPillar[] = [
     title: "Data & BI",
     headline: "Finding the signal inside noisy exports.",
     description:
-      "Cleaning messy raw datasets, engineering meaningful metrics, and turning multi-table exports into sharp visual answers and BI dashboards.",
+      "Messy datasets cleaned into clear metrics and dashboards.",
     tools: ["Python (Pandas, NumPy, Matplotlib)", "R (dplyr, ggplot2, data.table)", "MySQL", "Power BI", "Tableau", "Excel", "Google Sheets"],
     accentStat: "Cleaning → Insight",
   },
@@ -264,7 +263,7 @@ export const CAPABILITIES: CapabilityPillar[] = [
     title: "Manual QA",
     headline: "Stress-testing user flows before real users do.",
     description:
-      "Persona-based test plans, boundary and edge-case matrices, browser state debugging, and reproducible defect reports with clear ship/no-ship verdicts.",
+      "Persona-based test plans and reproducible defect reports.",
     tools: ["Test Plans", "Test Case Design", "Edge-Case Testing", "Bug Reporting", "Chrome DevTools"],
     accentStat: "Break Before Launch",
   },
@@ -274,7 +273,7 @@ export const CAPABILITIES: CapabilityPillar[] = [
     title: "UI & Web",
     headline: "Sharp systems, zero visual clutter.",
     description:
-      "Editorial brand identities, interactive wireframes and prototypes, and clean front-end builds grounded in typography, hierarchy, and restraint.",
+      "Brand identities, prototypes, and clean front-end builds.",
     tools: ["Figma", "Canva", "Wireframing", "Prototyping", "Brand Design", "HTML", "CSS", "JavaScript", "Java", "Git/GitHub"],
     accentStat: "Design → Code",
   },

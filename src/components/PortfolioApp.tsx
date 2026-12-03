@@ -27,6 +27,7 @@ export function PortfolioApp() {
   const [isLightSection, setIsLightSection] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
   const [projectFilter, setProjectFilter] = useState<"All" | CapabilityCategory>("All");
 
   const [tourStatus, setTourStatus] = useState<"idle" | "running" | "finished">("idle");
@@ -74,16 +75,18 @@ export function PortfolioApp() {
     };
   }, []);
 
-  // Pause Lenis scroll when menu overlay is open
+  // Pause Lenis scroll while the menu overlay or the case-study modal is open
+  // (the modal itself owns the html/body overflow lock + scrollbar compensation)
   useEffect(() => {
-    if (menuOpen) {
+    if (menuOpen || modalOpen) {
       lenisRef.current?.stop();
-      document.body.style.overflow = "hidden";
     } else {
       lenisRef.current?.start();
-      document.body.style.overflow = "";
     }
-  }, [menuOpen]);
+    if (!modalOpen) {
+      document.body.style.overflow = menuOpen ? "hidden" : "";
+    }
+  }, [menuOpen, modalOpen]);
 
   // Track top scroll state for header backdrop & quick-contact FAB
   useEffect(() => {
@@ -231,6 +234,7 @@ export function PortfolioApp() {
           activeFilter={projectFilter}
           onFilterChange={setProjectFilter}
           onSectionLightChange={setIsLightSection}
+          onModalOpenChange={setModalOpen}
         />
 
         <CapabilitiesSection

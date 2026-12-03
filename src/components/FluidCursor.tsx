@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { StableFluidEngine } from "@/lib/fluidEngine";
+import { RevealMaskController } from "@/lib/revealMask";
 
 interface FluidCursorProps {
   enabled: boolean;
@@ -11,11 +12,15 @@ interface FluidCursorProps {
 export function FluidCursor({ enabled, isLightSection }: FluidCursorProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const engineRef = useRef<StableFluidEngine | null>(null);
+  const maskCtrlRef = useRef<RevealMaskController | null>(null);
   const enabledRef = useRef(enabled);
 
   useEffect(() => {
     enabledRef.current = enabled;
     engineRef.current?.setPaused(!enabled);
+    if (!enabled) {
+      document.documentElement.classList.remove("fluid-reveal-active");
+    }
   }, [enabled]);
 
   useEffect(() => {
@@ -23,67 +28,64 @@ export function FluidCursor({ enabled, isLightSection }: FluidCursorProps) {
     if (!canvas) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
+    const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (prefersReducedMotion || !isFinePointer) return;
 
-    const engine = new StableFluidEngine({ canvas });
+    const maskCtrl = new RevealMaskController();
+    maskCtrlRef.current = maskCtrl;
+
+    const engine = new StableFluidEngine({
+      canvas,
+      onFrameRendered: (active, webglCanvas) => {
+        maskCtrl.updateFromFluid(active, webglCanvas);
+      },
+    });
     engineRef.current = engine;
     engine.setPaused(!enabledRef.current);
     engine.setLightTone(isLightSection);
 
-    let lastX: number | null = null;
-    let lastY: number | null = null;
-    let lastMoveTime = performance.now();
-
-    const toUv = (clientX: number, clientY: number) => ({
-      u: clientX / Math.max(1, window.innerWidth),
-      v: 1 - clientY / Math.max(1, window.innerHeight),
-    });
-
     const handlePointerMove = (e: PointerEvent) => {
-      if (!enabledRef.current) return;
-      const now = performance.now();
-      const dt = (now - lastMoveTime) / 1000;
-      lastMoveTime = now;
-
-      const { u, v } = toUv(e.clientX, e.clientY);
-      if (lastX !== null && lastY !== null) {
-        engine.addStroke(lastX, lastY, u, v, dt);
-      } else {
-        engine.addStroke(u, v, u + 0.001, v + 0.001, 0.016);
-      }
-      lastX = u;
-      lastY = v;
+      if (!enabledRef.current || e.pointerType === "touch") return;
+      engine.addPointerMove(e.clientX, e.clientY);
     };
 
     const handlePointerDown = (e: PointerEvent) => {
-      if (!enabledRef.current) return;
-      const { u, v } = toUv(e.clientX, e.clientY);
-      engine.addSplash(u, v);
-      lastX = u;
-      lastY = v;
+      if (!enabledRef.current || e.pointerType === "touch") return;
+      engine.addSplash(e.clientX, e.clientY, 0.6);
     };
 
     const handlePointerLeave = () => {
-      lastX = null;
-      lastY = null;
+      engine.liftPointer();
     };
 
     const handleResize = () => {
       engine.resize(window.innerWidth, window.innerHeight);
+      maskCtrl.updateViewportSize();
+      maskCtrl.syncRects();
+    };
+
+    const handleScroll = () => {
+      maskCtrl.syncRects();
     };
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("pointerdown", handlePointerDown, { passive: true });
     document.addEventListener("mouseleave", handlePointerLeave);
-    window.addEventListener("resize", handleResize);
+    window.addEventListener("blur", handlePointerLeave);
+    window.addEventListener("resize", handleResize, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("mouseleave", handlePointerLeave);
+      window.removeEventListener("blur", handlePointerLeave);
       window.removeEventListener("resize", handleResize);
+      window.removeEventListener("scroll", handleScroll);
       engine.dispose();
+      maskCtrl.dispose();
       engineRef.current = null;
+      maskCtrlRef.current = null;
     };
   }, []);
 
