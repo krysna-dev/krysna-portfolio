@@ -92,10 +92,11 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
               rel="noreferrer"
               data-cursor="LINKEDIN"
               aria-label={`Connect with ${SITE_CONFIG.name} on LinkedIn`}
-              className="flash-btn inline-flex items-center gap-2.5 border border-[#F3F4F1]/25 bg-transparent text-[#F3F4F1] hover:border-[#10B981] px-6 py-4 text-sm sm:text-base font-semibold"
+              className="flash-btn inline-flex items-center gap-2.5 border border-[#F3F4F1]/55 bg-[#10B981] text-[#0B0F10] hover:bg-[#34D399] px-7 py-4 text-sm sm:text-base font-bold tracking-wide"
             >
               <Linkedin aria-hidden="true" className="w-4 h-4 shrink-0" />
               Connect on LinkedIn
+              <ArrowUpRight aria-hidden="true" className="w-4 h-4" />
             </a>
           </div>
         </div>
