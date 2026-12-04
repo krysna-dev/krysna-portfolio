@@ -77,7 +77,7 @@ export function TrackRecordSection({ onSectionLightChange }: TrackRecordSectionP
                 </RevealText>
               </div>
 
-              <div className="flex w-full min-w-0 flex-nowrap gap-2 lg:w-auto">
+              <div className="grid w-full min-w-0 grid-cols-2 gap-2 sm:flex sm:w-auto">
                 {(
                   [
                     ["all", "All"],
@@ -90,7 +90,7 @@ export function TrackRecordSection({ onSectionLightChange }: TrackRecordSectionP
                     key={key}
                     type="button"
                     onClick={() => setExpFilter(key)}
-                    className={`flash-btn min-w-0 flex-1 whitespace-nowrap px-1 py-2 text-[9px] sm:px-2 sm:text-[10px] lg:flex-none lg:px-4 lg:text-xs font-semibold uppercase tracking-wider border transition-colors ${
+                    className={`flash-btn min-h-11 lg:min-h-0 min-w-0 whitespace-nowrap px-2 py-2 text-[10px] sm:flex-1 sm:px-2 sm:text-[10px] lg:flex-none lg:px-4 lg:text-xs font-semibold uppercase tracking-wider border transition-colors ${
                       expFilter === key
                         ? "bg-[#0B0F10] text-[#F3F4F1] border-[#0B0F10]"
                         : "bg-transparent text-[#0B0F10]/75 border-[#0B0F10]/20 hover:border-[#0B0F10]"

@@ -79,10 +79,10 @@ export function MenuOverlay({
                   dimmed ? "opacity-25" : "opacity-100"
                 }`}
               >
-                <span className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight uppercase group-hover:translate-x-3 transition-transform duration-300">
+                <span className="text-3xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight uppercase group-hover:translate-x-3 transition-transform duration-300">
                   {item.label}
                 </span>
-                <span className="font-mono text-xs sm:text-sm uppercase tracking-widest text-[#0B0F10]/60 group-hover:text-[#0D9468]">
+                <span className="hidden sm:block font-mono text-xs sm:text-sm uppercase tracking-widest text-[#0B0F10]/60 group-hover:text-[#0D9468]">
                   <RevealText fluidTextColor="white">{item.hint}</RevealText>
                 </span>
               </button>
