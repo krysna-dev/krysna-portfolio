@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ExternalLink, X } from "lucide-react";
 import { CapabilityCategory, PROJECTS, ProjectItem, SITE_CONFIG } from "@/data/portfolio";
 import { ProjectVisualPlaceholder } from "./ProjectVisualPlaceholder";
 import { RevealText } from "./RevealText";
@@ -30,7 +30,6 @@ export function ProjectsSection({
   const modalScrollRef = useRef<HTMLDivElement | null>(null);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [translateX, setTranslateX] = useState(0);
-  const [maxScrollX, setMaxScrollX] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showScrollProgress, setShowScrollProgress] = useState(false);
 
@@ -61,7 +60,6 @@ export function ProjectsSection({
         const lastCard = track.lastElementChild as HTMLElement | null;
         const contentEnd = lastCard ? lastCard.offsetLeft + lastCard.offsetWidth : track.scrollWidth;
         const overflow = Math.max(0, contentEnd + 48 - window.innerWidth);
-        setMaxScrollX(overflow);
 
         // Initial hold: the track stays at translateX(0) for HOLD_VH of scroll so card 1 can be read.
         const hold = window.innerHeight * (HOLD_VH / 100);
@@ -71,7 +69,6 @@ export function ProjectsSection({
         setTranslateX(-rawProgress * overflow);
         setScrollProgress(overflow > 0 ? rawProgress : sectionProgress);
       } else {
-        setMaxScrollX(0);
         setTranslateX(0);
         setScrollProgress(sectionProgress);
       }
@@ -135,13 +132,6 @@ export function ProjectsSection({
       window.scrollTo(0, scrollY); // exact previous position
     };
   }, [selectedProject, onModalOpenChange]);
-
-  const nudgeScroll = (dir: -1 | 1) => {
-    window.scrollBy({
-      top: dir * Math.max(360, window.innerHeight * 0.45),
-      behavior: "smooth",
-    });
-  };
 
   // Compute tall scroll container height on desktop proportional to number of cards
   const desktopHeightStyle =
@@ -213,30 +203,6 @@ export function ProjectsSection({
                   );
                 })}
 
-                {maxScrollX > 0 && (
-                  <div className="hidden lg:flex items-center gap-1.5 ml-3 pl-3 border-l border-[#0B0F10]/15">
-                    <button
-                      type="button"
-                      onClick={() => nudgeScroll(-1)}
-                      aria-label="Scroll previous projects"
-                      className="flash-btn w-9 h-9 border border-[#0B0F10]/20 outline outline-1 outline-offset-1 outline-[#F3F4F1] flex items-center justify-center hover:bg-[#0B0F10] hover:text-[#F3F4F1]"
-                    >
-                      <RevealText>
-                        <ArrowLeft className="w-4 h-4" />
-                      </RevealText>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => nudgeScroll(1)}
-                      aria-label="Scroll next projects"
-                      className="flash-btn w-9 h-9 border border-[#0B0F10]/20 outline outline-1 outline-offset-1 outline-[#F3F4F1] flex items-center justify-center hover:bg-[#0B0F10] hover:text-[#F3F4F1]"
-                    >
-                      <RevealText>
-                        <ArrowRight className="w-4 h-4" />
-                      </RevealText>
-                    </button>
-                  </div>
-                )}
               </div>
             </div>
           </div>
@@ -250,10 +216,11 @@ export function ProjectsSection({
                 transform: `translate3d(${translateX}px, 0, 0)`,
               }}
             >
-              {filteredProjects.map((project) => (
+              {filteredProjects.map((project, index) => (
                 <article
-                  key={project.slug}
-                  className="projects-card group relative isolate lg:w-[440px] xl:w-[470px] shrink-0 rounded-2xl border border-[#0B0F10]/10 bg-[#FAFAF8] shadow-[0_14px_38px_-20px_rgba(11,15,16,0.18)] p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:border-[#0B0F10]/30 hover:shadow-[0_22px_48px_-18px_rgba(11,15,16,0.24)] hover:-translate-y-1"
+                  key={`${activeFilter}-${project.slug}`}
+                  style={{ animationDelay: `${(filteredProjects.length - index - 1) * 90}ms` }}
+                  className="projects-card project-filter-enter group relative isolate lg:w-[440px] xl:w-[470px] shrink-0 rounded-2xl border border-[#0B0F10]/10 bg-[#FAFAF8] shadow-[0_14px_38px_-20px_rgba(11,15,16,0.18)] p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:border-[#0B0F10]/30 hover:shadow-[0_22px_48px_-18px_rgba(11,15,16,0.24)] hover:-translate-y-1"
                 >
                   <div>
                     {/* Top Index + Tilted Stamp (weflash.studio GEFLASHT motif) */}
