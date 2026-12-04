@@ -85,6 +85,18 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
                 </>
               )}
             </button>
+
+            <a
+              href={SITE_CONFIG.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              data-cursor="LINKEDIN"
+              aria-label={`Connect with ${SITE_CONFIG.name} on LinkedIn`}
+              className="flash-btn inline-flex items-center gap-2.5 border border-[#F3F4F1]/25 bg-transparent text-[#F3F4F1] hover:border-[#10B981] px-6 py-4 text-sm sm:text-base font-semibold"
+            >
+              <Linkedin aria-hidden="true" className="w-4 h-4 shrink-0" />
+              Connect on LinkedIn
+            </a>
           </div>
         </div>
 
