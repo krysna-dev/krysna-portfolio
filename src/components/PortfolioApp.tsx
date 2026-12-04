@@ -38,7 +38,7 @@ export function PortfolioApp() {
 
   const [tourStatus, setTourStatus] = useState<"idle" | "running" | "finished">("idle");
   const [tourProgress, setTourProgress] = useState(0);
-  const [tourLabel, setTourLabel] = useState("20-Sec Flash Tour");
+  const [tourLabel, setTourLabel] = useState("Flash Tour");
 
   const handleFluidReady = useCallback(() => setFluidReady(true), []);
   const handleRevealStart = useCallback(() => setPortfolioRevealed(true), []);
@@ -158,7 +158,7 @@ export function PortfolioApp() {
     [stopTour]
   );
 
-  // Interactive 20-Second Flash Tour (weflash.studio signature guided scroll)
+  // Interactive Flash Tour (weflash.studio signature guided scroll)
   const startTour = useCallback(() => {
     if (tourRafRef.current !== null) {
       cancelAnimationFrame(tourRafRef.current);

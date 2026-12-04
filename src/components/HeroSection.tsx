@@ -145,7 +145,7 @@ export function HeroSection({ onSeeReceipts, onStartTour }: HeroSectionProps) {
             <button
               type="button"
               onClick={onStartTour}
-              data-cursor="20S TOUR"
+              data-cursor="FLASH TOUR"
               className="flash-btn flash-glint inline-flex items-center gap-2.5 border border-[#F3F4F1]/25 bg-transparent text-[#F3F4F1] hover:border-[#10B981] px-6 py-3.5 sm:py-4 text-sm sm:text-base font-semibold tracking-wide"
             >
               <RevealText fluidTextColor="white" className="text-[#10B981]">

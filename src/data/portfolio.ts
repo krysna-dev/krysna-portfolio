@@ -67,7 +67,7 @@ export const SITE_CONFIG = {
     heroIntro:
       "I bridge Data Analytics, Manual QA Testing, Applied AI Workflows, and UI/Brand Design—turning raw inputs, fragile flows, and blank canvases into work that holds up.",
     heroPrimaryCta: "See the Receipts",
-    heroSecondaryCta: "Start 20-Sec Flash Tour",
+    heroSecondaryCta: "Start Flash Tour",
     claimHeadline:
       "Spreadsheets lie if you don’t question them. Flows break if you don’t stress-test them. Good work fails if nobody notices it.",
     claimCta: "Explore the four lenses",
