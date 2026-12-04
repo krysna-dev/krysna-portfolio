@@ -6,14 +6,17 @@ import { RevealMaskController } from "@/lib/revealMask";
 
 interface FluidCursorProps {
   enabled: boolean;
+  onReady?: () => void;
 }
 
-export function FluidCursor({ enabled }: FluidCursorProps) {
+export function FluidCursor({ enabled, onReady }: FluidCursorProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const engineRef = useRef<StableFluidEngine | null>(null);
   const maskCtrlRef = useRef<RevealMaskController | null>(null);
   const enabledRef = useRef(enabled);
+  const onReadyRef = useRef(onReady);
 
+  onReadyRef.current = onReady;
   useEffect(() => {
     enabledRef.current = enabled;
     engineRef.current?.setPaused(!enabled);
@@ -23,24 +26,53 @@ export function FluidCursor({ enabled }: FluidCursorProps) {
   }, [enabled]);
 
   useEffect(() => {
+    let readyReported = false;
+    let readyFrameId: number | null = null;
+    const reportReady = () => {
+      if (readyReported) return;
+      readyReported = true;
+      onReadyRef.current?.();
+    };
+
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas) {
+      reportReady();
+      return;
+    }
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (prefersReducedMotion || !isFinePointer) return;
+    if (prefersReducedMotion || !isFinePointer) {
+      reportReady();
+      return;
+    }
 
-    const maskCtrl = new RevealMaskController();
-    maskCtrlRef.current = maskCtrl;
+    let maskCtrl: RevealMaskController | null = null;
+    let engine: StableFluidEngine | null = null;
+    try {
+      maskCtrl = new RevealMaskController();
+      engine = new StableFluidEngine({
+        canvas,
+        onFrameRendered: (active, webglCanvas) => {
+          maskCtrl?.updateFromFluid(active, webglCanvas);
+        },
+      });
+      engine.setPaused(!enabledRef.current);
+    } catch (error) {
+      engine?.dispose();
+      maskCtrl?.dispose();
+      console.error("The WebGL cursor could not initialize; continuing without it.", error);
+      reportReady();
+      return;
+    }
 
-    const engine = new StableFluidEngine({
-      canvas,
-      onFrameRendered: (active, webglCanvas) => {
-        maskCtrl.updateFromFluid(active, webglCanvas);
-      },
-    });
+    if (!maskCtrl || !engine) {
+      reportReady();
+      return;
+    }
+
     engineRef.current = engine;
-    engine.setPaused(!enabledRef.current);
+    maskCtrlRef.current = maskCtrl;
 
     const updateLightSurfaceBounds = () => {
       let lightSurfaceRect: DOMRect | null = null;
@@ -88,8 +120,10 @@ export function FluidCursor({ enabled }: FluidCursorProps) {
     window.addEventListener("blur", handlePointerLeave);
     window.addEventListener("resize", handleResize, { passive: true });
     window.addEventListener("scroll", handleScroll, { passive: true });
+    readyFrameId = window.requestAnimationFrame(reportReady);
 
     return () => {
+      if (readyFrameId !== null) window.cancelAnimationFrame(readyFrameId);
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("mouseleave", handlePointerLeave);

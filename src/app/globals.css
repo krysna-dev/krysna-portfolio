@@ -284,3 +284,44 @@ html.fluid-reveal-active .fluid-border-copy {
   .projects-pin .projects-card-desc { margin-bottom: 0.625rem; }
   .projects-pin .projects-cue { padding-top: 0.5rem; }
 }
+
+.portfolio-preloader {
+  transform: translate3d(0, 0, 0);
+  transition: transform 900ms cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+.portfolio-preloader.is-exiting {
+  transform: translate3d(0, -100%, 0);
+  pointer-events: none;
+}
+
+.portfolio-main-reveal {
+  opacity: 0;
+  transform: translate3d(0, 1.5rem, 0);
+  transition:
+    opacity 900ms cubic-bezier(0.76, 0, 0.24, 1),
+    transform 900ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.portfolio-main-reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-preloader {
+    transition: opacity 180ms ease;
+  }
+
+  .portfolio-preloader.is-exiting {
+    opacity: 0;
+    transform: none;
+  }
+
+  .portfolio-main-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

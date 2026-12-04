@@ -22,8 +22,12 @@ const TOUR_DURATION_MS = 20000;
 export function PortfolioApp() {
   const lenisRef = useRef<Lenis | null>(null);
   const tourRafRef = useRef<number | null>(null);
+  const bodyOverflowBeforeLockRef = useRef<string | null>(null);
 
   const [fluidEnabled, setFluidEnabled] = useState(true);
+  const [fluidReady, setFluidReady] = useState(false);
+  const [preloaderActive, setPreloaderActive] = useState(true);
+  const [portfolioRevealed, setPortfolioRevealed] = useState(false);
   const [isProjectsLight, setIsProjectsLight] = useState(false);
   const [isTrackRecordLight, setIsTrackRecordLight] = useState(false);
   const isLightSection = isProjectsLight || isTrackRecordLight;
@@ -35,6 +39,10 @@ export function PortfolioApp() {
   const [tourStatus, setTourStatus] = useState<"idle" | "running" | "finished">("idle");
   const [tourProgress, setTourProgress] = useState(0);
   const [tourLabel, setTourLabel] = useState("20-Sec Flash Tour");
+
+  const handleFluidReady = useCallback(() => setFluidReady(true), []);
+  const handleRevealStart = useCallback(() => setPortfolioRevealed(true), []);
+  const handlePreloaderComplete = useCallback(() => setPreloaderActive(false), []);
 
   // Restore saved fluid cursor preference & respect prefers-reduced-motion
   useEffect(() => {
@@ -77,18 +85,33 @@ export function PortfolioApp() {
     };
   }, []);
 
-  // Pause Lenis scroll while the menu overlay or the case-study modal is open
-  // (the modal itself owns the html/body overflow lock + scrollbar compensation)
+  // Pause scrolling while the preloader, menu overlay, or case-study modal is active.
   useEffect(() => {
-    if (menuOpen || modalOpen) {
+    if (menuOpen || modalOpen || preloaderActive) {
       lenisRef.current?.stop();
     } else {
       lenisRef.current?.start();
     }
     if (!modalOpen) {
-      document.body.style.overflow = menuOpen ? "hidden" : "";
+      if (menuOpen || preloaderActive) {
+        if (bodyOverflowBeforeLockRef.current === null) {
+          bodyOverflowBeforeLockRef.current = document.body.style.overflow;
+        }
+        document.body.style.overflow = "hidden";
+      } else if (bodyOverflowBeforeLockRef.current !== null) {
+        document.body.style.overflow = bodyOverflowBeforeLockRef.current;
+        bodyOverflowBeforeLockRef.current = null;
+      }
     }
-  }, [menuOpen, modalOpen]);
+  }, [menuOpen, modalOpen, preloaderActive]);
+
+  useEffect(() => {
+    return () => {
+      if (bodyOverflowBeforeLockRef.current !== null) {
+        document.body.style.overflow = bodyOverflowBeforeLockRef.current;
+      }
+    };
+  }, []);
 
   // Track top scroll state for header backdrop & quick-contact FAB
   useEffect(() => {
@@ -198,10 +221,16 @@ export function PortfolioApp() {
 
   return (
     <div className="relative min-h-screen bg-[#0B0F10] text-[#F3F4F1]">
-      <Preloader />
+      {preloaderActive && (
+        <Preloader
+          webglReady={fluidReady}
+          onRevealStart={handleRevealStart}
+          onComplete={handlePreloaderComplete}
+        />
+      )}
 
       {/* Background WebGL 2 Stable Fluids Cursor (z-[5] above section backgrounds, below z-10 content) */}
-      <FluidCursor enabled={fluidEnabled} />
+      <FluidCursor enabled={fluidEnabled} onReady={handleFluidReady} />
 
       {/* Unified Foreground Custom DOM Cursor (z-[90]) */}
       <CustomCursor enabled={fluidEnabled} isLightSection={isLightSection} />
@@ -224,7 +253,7 @@ export function PortfolioApp() {
         onToggleFluid={handleToggleFluid}
       />
 
-      <main>
+      <main className={`portfolio-main-reveal${portfolioRevealed ? " is-revealed" : ""}`}>
         <HeroSection
           onSeeReceipts={() => scrollToSection("projects")}
           onStartTour={startTour}
