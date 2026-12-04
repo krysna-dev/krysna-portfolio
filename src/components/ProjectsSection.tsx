@@ -194,7 +194,7 @@ export function ProjectsSection({
                 </RevealText>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
                 {FILTERS.map((cat) => {
                   const active = activeFilter === cat;
                   return (
@@ -202,7 +202,7 @@ export function ProjectsSection({
                       key={cat}
                       type="button"
                       onClick={() => onFilterChange(cat)}
-                      className={`flash-btn px-4 py-2 text-xs font-semibold uppercase tracking-wider border transition-colors ${
+                      className={`flash-btn min-h-10 lg:min-h-0 px-3 sm:px-4 py-2 text-xs font-semibold uppercase tracking-wider border transition-colors ${
                         active
                           ? "bg-[#0B0F10] text-[#F3F4F1] border-[#0B0F10]"
                           : "bg-transparent text-[#0B0F10]/75 border-[#0B0F10]/20 hover:border-[#0B0F10]"
@@ -308,7 +308,7 @@ export function ProjectsSection({
                       <button
                         type="button"
                         onClick={() => setSelectedProject(project)}
-                        className="flash-btn inline-flex items-center gap-1 border border-[#0B0F10]/20 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-[#0B0F10] hover:text-[#0D9468] transition-colors"
+                        className="flash-btn inline-flex min-h-11 lg:min-h-0 items-center gap-1 border border-[#0B0F10]/20 px-3 py-2 text-xs font-bold uppercase tracking-wider text-[#0B0F10] hover:text-[#0D9468] transition-colors"
                       >
                         Case Breakdown
                         <RevealText fluidTextColor="white">
@@ -320,7 +320,7 @@ export function ProjectsSection({
                         href={project.repoUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="flash-btn inline-flex items-center gap-1.5 border border-[#F3F4F1]/45 bg-[#0B0F10] text-[#F3F4F1] hover:bg-[#10B981] hover:text-[#0B0F10] px-3.5 py-2 text-xs font-semibold"
+                        className="flash-btn inline-flex min-h-11 lg:min-h-0 items-center gap-1.5 border border-[#F3F4F1]/45 bg-[#0B0F10] text-[#F3F4F1] hover:bg-[#10B981] hover:text-[#0B0F10] px-3.5 py-2 text-xs font-semibold"
                       >
                         GitHub Repo
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -352,7 +352,7 @@ export function ProjectsSection({
             ref={modalScrollRef}
             tabIndex={-1}
             data-lenis-prevent
-            className="w-full max-w-2xl rounded-2xl bg-[#F3F4F1] text-[#0B0F10] border border-[#0B0F10]/15 p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto overscroll-contain outline-none"
+            className="w-full max-w-2xl rounded-2xl bg-[#F3F4F1] text-[#0B0F10] border border-[#0B0F10]/15 p-4 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto overscroll-contain outline-none"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 mb-6">
@@ -380,7 +380,7 @@ export function ProjectsSection({
                 type="button"
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close case breakdown"
-                className="flash-btn w-10 h-10 bg-[#0B0F10] text-[#F3F4F1] flex items-center justify-center shrink-0"
+                className="flash-btn w-11 h-11 sm:w-10 sm:h-10 bg-[#0B0F10] text-[#F3F4F1] flex items-center justify-center shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -391,7 +391,7 @@ export function ProjectsSection({
             </div>
 
             {/* Key Metrics */}
-            <div className="grid grid-cols-3 gap-3 mb-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 mb-6">
               {selectedProject.metrics.map((m) => (
                 <div key={m.label} className="rounded-xl bg-[#0B0F10]/[0.05] p-3.5">
                   <RevealText
