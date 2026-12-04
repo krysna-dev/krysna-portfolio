@@ -57,7 +57,7 @@ export function ProjectsSection({
 
       if (window.innerWidth >= 1024 && track) {
         // Distance needed so the last card's right edge lands exactly on the right page margin (48px,
-        // mirroring the left margin) — measured from the card itself, so it holds across browsers.
+        // mirroring the left margin), measured from the card itself, so it holds across browsers.
         const lastCard = track.lastElementChild as HTMLElement | null;
         const contentEnd = lastCard ? lastCard.offsetLeft + lastCard.offsetWidth : track.scrollWidth;
         const overflow = Math.max(0, contentEnd + 48 - window.innerWidth);

@@ -30,7 +30,7 @@ export function CustomCursor({ enabled, isLightSection }: CustomCursorProps) {
     document.documentElement.classList.add("has-custom-cursor");
 
     const target = { x: -100, y: -100 };
-    // Last known pointer position — used to re-evaluate the hovered element when content
+    // Last known pointer position, used to re-evaluate the hovered element when content
     // moves under a stationary pointer (scroll / wheel / smooth-scroll ticks).
     const last = { x: -1, y: -1, has: false };
     let reevalRaf = 0;

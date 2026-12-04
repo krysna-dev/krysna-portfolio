@@ -222,7 +222,7 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
 
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-4 font-mono text-[11px] uppercase tracking-wider text-[#F3F4F1]/45">
           <RevealText as="span" fluidTextColor="white">
-            © {new Date().getFullYear()} {SITE_CONFIG.brand} — {SITE_CONFIG.name}
+            © {new Date().getFullYear()} {SITE_CONFIG.brand} · {SITE_CONFIG.name}
           </RevealText>
           <RevealText as="span" fluidTextColor="white">
             Kathmandu, Nepal · Built with Evidence

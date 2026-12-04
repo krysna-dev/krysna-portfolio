@@ -9,7 +9,7 @@ interface MarkProps {
 }
 
 /**
- * K monogram — the supplied Assets/logo.png (white artwork), trimmed of its transparent padding.
+ * K monogram, the supplied Assets/logo.png (white artwork), trimmed of its transparent padding.
  * On light backgrounds the same PNG is tinted charcoal with a CSS filter.
  */
 export function KMonogram({ tone = "dark", className = "w-10 h-auto", style }: MarkProps) {
@@ -31,7 +31,7 @@ export function KMonogram({ tone = "dark", className = "w-10 h-auto", style }: M
 }
 
 /**
- * KRYSNA wordmark — the supplied Assets/Brand Mark.png (near-black ink + emerald triangle), trimmed.
+ * KRYSNA wordmark, the supplied Assets/Brand Mark.png (near-black ink + emerald triangle), trimmed.
  * On dark backgrounds the ink is swapped to off-white (emerald triangle untouched) via a light variant.
  */
 export function KrysnaWordmark({ tone = "dark", className = "h-5 w-auto", style }: MarkProps) {

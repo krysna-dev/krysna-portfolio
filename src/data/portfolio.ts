@@ -65,14 +65,14 @@ export const SITE_CONFIG = {
     heroLine2: "is expensive.",
     heroLine3: "Evidence isn’t.",
     heroIntro:
-      "I bridge Data Analytics, Manual QA Testing, Applied AI Workflows, and UI/Brand Design—turning raw inputs, fragile flows, and blank canvases into work that holds up.",
+      "I bridge Data Analytics, Manual QA Testing, Applied AI Workflows, and UI/Brand Design, turning raw inputs, fragile flows, and blank canvases into work that holds up.",
     heroPrimaryCta: "See the Receipts",
     heroSecondaryCta: "Start Flash Tour",
     claimHeadline:
       "Spreadsheets lie if you don’t question them. Flows break if you don’t stress-test them. Good work fails if nobody notices it.",
     claimCta: "Explore the four lenses",
     projectsEyebrow: "CASE STUDIES & RECEIPTS",
-    projectsHeadline: "Selected work—and what actually happened.",
+    projectsHeadline: "Selected work, and what actually happened.",
     capabilitiesEyebrow: "CAPABILITIES",
     capabilitiesHeadline: "Different problems need different lenses.\nI carry four.",
     trackRecordEyebrow: "TRACK RECORD",

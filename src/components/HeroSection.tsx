@@ -39,9 +39,9 @@ export function HeroSection({ onSeeReceipts, onStartTour }: HeroSectionProps) {
       {/* Subtle emerald ambient glow */}
       <div aria-hidden="true" className="absolute inset-0 ambient-emerald-top pointer-events-none z-[1]" />
 
-      <div className="relative z-10 max-w-[1440px] w-full mx-auto flex-1 flex flex-col justify-center">
+      <div className="hero-content relative z-10 max-w-[1440px] w-full mx-auto flex-1 flex flex-col justify-center">
         {/* Eyebrow */}
-        <div className="flex flex-wrap items-center gap-3 mb-6 sm:mb-8">
+        <div className="hero-eyebrow flex flex-wrap items-center gap-3 mb-6 sm:mb-8">
           <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#F3F4F1]/70">
             <span className="w-2 h-2 rounded-full bg-[#10B981]" />
             <RevealText fluidTextColor="white">
