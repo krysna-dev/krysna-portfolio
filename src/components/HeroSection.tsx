@@ -77,7 +77,6 @@ export function HeroSection({ onSeeReceipts, onStartTour }: HeroSectionProps) {
               ref={cardRef}
               onMouseMove={handleCardMove}
               onMouseLeave={handleCardLeave}
-              data-cursor="TILT"
               className="hidden md:block w-56 lg:w-64 xl:w-72 shrink-0"
               style={{ perspective: "900px" }}
             >

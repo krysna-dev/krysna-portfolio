@@ -17,7 +17,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "KRYSNA — Krishna Bala Shrestha | Data Analytics, Manual QA, UI & AI",
+  title: "KRYSNA | Krishna Bala Shrestha | Data Analytics, Manual QA, UI & AI",
   description:
     "Portfolio of Krishna Bala Shrestha (KRYSNA): BSc.IT undergraduate specializing in Data Analytics, Manual QA Testing, Applied AI Workflows, and UI/Brand Design.",
   keywords: [
