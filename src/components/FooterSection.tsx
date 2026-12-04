@@ -51,6 +51,19 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
 
           <div className="flex flex-wrap items-center gap-3.5">
             <a
+              href={SITE_CONFIG.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              data-cursor="LINKEDIN"
+              aria-label={`Connect with ${SITE_CONFIG.name} on LinkedIn`}
+              className="flash-btn inline-flex items-center gap-2.5 border border-[#F3F4F1]/55 bg-[#10B981] text-[#0B0F10] hover:bg-[#34D399] px-7 py-4 text-sm sm:text-base font-bold tracking-wide"
+            >
+              <Linkedin aria-hidden="true" className="w-4 h-4 shrink-0" />
+              Connect on LinkedIn
+              <ArrowUpRight aria-hidden="true" className="w-4 h-4" />
+            </a>
+
+            <a
               href={`mailto:${SITE_CONFIG.email}`}
               data-cursor="MAIL"
               className="flash-btn inline-flex items-center gap-2.5 border border-[#F3F4F1]/55 bg-[#10B981] text-[#0B0F10] hover:bg-[#34D399] px-7 py-4 text-sm sm:text-base font-bold tracking-wide"
@@ -85,19 +98,6 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
                 </>
               )}
             </button>
-
-            <a
-              href={SITE_CONFIG.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              data-cursor="LINKEDIN"
-              aria-label={`Connect with ${SITE_CONFIG.name} on LinkedIn`}
-              className="flash-btn inline-flex items-center gap-2.5 border border-[#F3F4F1]/55 bg-[#10B981] text-[#0B0F10] hover:bg-[#34D399] px-7 py-4 text-sm sm:text-base font-bold tracking-wide"
-            >
-              <Linkedin aria-hidden="true" className="w-4 h-4 shrink-0" />
-              Connect on LinkedIn
-              <ArrowUpRight aria-hidden="true" className="w-4 h-4" />
-            </a>
           </div>
         </div>
 
@@ -113,9 +113,9 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
             </RevealText>
             <p className="font-bold text-base text-[#F3F4F1]">{SITE_CONFIG.name}</p>
             <RevealText as="p" fluidTextColor="white" className="text-[#F3F4F1]/65 leading-relaxed">
-              Data Analytics · QA · Applied AI
+              Data Analytics · QA & Testing
               <br />
-              UI/Brand Design
+              Applied AI · UI/Brand Design
             </RevealText>
           </div>
 

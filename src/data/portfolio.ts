@@ -360,7 +360,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     id: "suraj-bhattarai",
     name: "Suraj Bhattarai",
     role: "System Engineer @ NCHL | Freelance Cloud Engineer (AWS, Ansible, Terraform & Python)",
-    context: "Krishna's mentor",
+    context: "Mentor · LBEF GitHub events",
     excerpt:
       "Krishna stood out differently as he asks a lot of striking questions that bothers or conflicts with his understanding. It's a sign of growth that I have noticed in him a number of times. He is energetic, youthful, courageous and possesses high leadership skills. He would be a great fit in any team that values individual strength and team skills, from a young age.",
     fullQuote:
@@ -371,7 +371,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     id: "muna-bhattarai",
     name: "Muna Bhattarai",
     role: "Cloud & DevOps Engineer | AWS Community Builder | Grafana Champion | Technical Educator",
-    context: "Krishna's mentor at GitHub Universe Watch Party & Git & GitHub Workshop, LBEF Campus",
+    context: "Mentor · LBEF GitHub events",
     excerpt:
       "As part of the organizing committee, he led the design work for the event, creating posters, banners, and speaker announcement posts that were clean, creative, and impactful. His ability to contribute from both design and tech perspectives, along with his proactive attitude, makes him a valuable team member.",
     fullQuote:

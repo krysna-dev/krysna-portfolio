@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ArrowUpRight, Check, Copy, Droplets } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Download, Droplets } from "lucide-react";
 import { SITE_CONFIG } from "@/data/portfolio";
 import { RevealText } from "./RevealText";
 
@@ -63,7 +63,7 @@ export function MenuOverlay({
         open ? "opacity-100 pointer-events-auto translate-y-0" : "opacity-0 pointer-events-none -translate-y-4"
       }`}
     >
-      <div className="min-h-screen max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-28 pb-12 flex flex-col justify-between gap-12">
+      <div className="min-h-screen max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-28 pb-12 flex flex-col justify-start sm:justify-between gap-4 sm:gap-12">
         {/* Primary Oversized Nav Links (weflash.studio hover-dimming effect) */}
         <nav className="flex flex-col gap-2 sm:gap-4" aria-label="Primary sections">
           {NAV_LINKS.map((item, idx) => {
@@ -91,7 +91,7 @@ export function MenuOverlay({
         </nav>
 
         {/* Bottom Metadata & Action Row */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-end pt-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 items-end pt-0 sm:pt-4">
           <div className="space-y-1.5">
             <RevealText
               as="p"
@@ -167,11 +167,13 @@ export function MenuOverlay({
 
           <div className="md:text-right">
             <a
-              href={`mailto:${SITE_CONFIG.email}`}
+              href="/Krishna_Bala_Shrestha_CV.pdf"
+              download="Krishna_Bala_Shrestha_CV.pdf"
+              aria-label={`Download ${SITE_CONFIG.name}'s CV`}
               className="flash-btn inline-flex items-center gap-2 border border-[#F3F4F1]/55 bg-[#0B0F10] text-[#F3F4F1] hover:bg-[#10B981] hover:text-[#0B0F10] px-6 py-3.5 text-sm font-bold tracking-wide"
             >
-              Email {SITE_CONFIG.name.split(" ")[0]}
-              <ArrowUpRight className="w-4 h-4" />
+              <Download className="w-4 h-4" aria-hidden="true" />
+              Download CV
             </a>
           </div>
         </div>

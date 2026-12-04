@@ -34,7 +34,7 @@ export function HeroSection({ onSeeReceipts, onStartTour }: HeroSectionProps) {
     <section
       id="hero"
       data-tone="dark"
-      className="relative min-h-screen flex flex-col justify-between pt-28 sm:pt-32 pb-8 sm:pb-12 px-5 sm:px-8 lg:px-12 overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-between bg-[#0B0F10] pt-28 sm:pt-32 pb-8 sm:pb-12 px-5 sm:px-8 lg:px-12 overflow-hidden"
     >
       {/* Subtle emerald ambient glow */}
       <div aria-hidden="true" className="absolute inset-0 ambient-emerald-top pointer-events-none z-[1]" />
@@ -91,19 +91,19 @@ export function HeroSection({ onSeeReceipts, onStartTour }: HeroSectionProps) {
                   <span className="text-[#10B981]">LIVE</span>
                 </div>
                 <div className="grid grid-cols-2 gap-1.5 font-mono text-[11px]">
-                  <div className="rounded bg-[#F3F4F1]/5 px-2.5 py-2 border border-[#F3F4F1]/10">
+                  <div className="rounded bg-[#F3F4F1]/5 px-2.5 py-2 border border-[#F3F4F1]/10 transition-all duration-200 ease-out hover:-translate-y-1 hover:border-[#10B981]/55 hover:bg-[#10B981]/[0.08] hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                     <div className="text-[#10B981] font-semibold">01</div>
                     <div className="text-[#F3F4F1]/90 mt-0.5"><RevealText fluidTextColor="white">Data &amp; BI</RevealText></div>
                   </div>
-                  <div className="rounded bg-[#F3F4F1]/5 px-2.5 py-2 border border-[#F3F4F1]/10">
+                  <div className="rounded bg-[#F3F4F1]/5 px-2.5 py-2 border border-[#F3F4F1]/10 transition-all duration-200 ease-out hover:-translate-y-1 hover:border-[#10B981]/55 hover:bg-[#10B981]/[0.08] hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                     <div className="text-[#10B981] font-semibold">02</div>
                     <div className="text-[#F3F4F1]/90 mt-0.5"><RevealText fluidTextColor="white">QA &amp; Testing</RevealText></div>
                   </div>
-                  <div className="rounded bg-[#F3F4F1]/5 px-2.5 py-2 border border-[#F3F4F1]/10">
+                  <div className="rounded bg-[#F3F4F1]/5 px-2.5 py-2 border border-[#F3F4F1]/10 transition-all duration-200 ease-out hover:-translate-y-1 hover:border-[#10B981]/55 hover:bg-[#10B981]/[0.08] hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                     <div className="text-[#10B981] font-semibold">03</div>
                     <div className="text-[#F3F4F1]/90 mt-0.5"><RevealText fluidTextColor="white">Applied AI</RevealText></div>
                   </div>
-                  <div className="rounded bg-[#F3F4F1]/5 px-2.5 py-2 border border-[#F3F4F1]/10">
+                  <div className="rounded bg-[#F3F4F1]/5 px-2.5 py-2 border border-[#F3F4F1]/10 transition-all duration-200 ease-out hover:-translate-y-1 hover:border-[#10B981]/55 hover:bg-[#10B981]/[0.08] hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                     <div className="text-[#10B981] font-semibold">04</div>
                     <div className="text-[#F3F4F1]/90 mt-0.5"><RevealText fluidTextColor="white">UI &amp; Web</RevealText></div>
                   </div>
