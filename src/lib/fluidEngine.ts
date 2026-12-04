@@ -20,14 +20,6 @@ interface StrokeSegment {
   dyePeak: number;
 }
 
-interface ActiveSplash {
-  x: number;
-  y: number;
-  strength: number;
-  elapsed: number;
-  phase: number;
-}
-
 const FULLSCREEN_VERT = /* glsl */ `
 varying vec2 vUv;
 void main() {
@@ -36,7 +28,7 @@ void main() {
 }
 `;
 
-// 1. Velocity Advection + Drag-Blended Capsule Strokes + 5-Lobed Swirling Click Splash + Clamp
+// 1. Velocity Advection + Drag-Blended Capsule Strokes + Clamp
 const VELOCITY_ADVECT_FRAG = /* glsl */ `
 precision highp float;
 varying vec2 vUv;
@@ -53,12 +45,6 @@ uniform int uStrokeCount;
 uniform vec4 uStrokePos[6];
 uniform vec2 uStrokeVel[6];
 uniform float uStrokeRadius[6];
-
-uniform int uSplashCount;
-uniform vec4 uSplashPos[4];
-uniform float uSplashRadius;
-uniform float uSplashSpeed;
-uniform float uSplashSwirl;
 
 float distToSegment(vec2 p, vec2 a, vec2 b) {
   vec2 ab = b - a;
@@ -84,23 +70,6 @@ void main() {
     float d = distToSegment(pAspect, a, b);
     float w = exp(-(d * d) / (r * r));
     s = mix(s, uStrokeVel[i], w * uDrag);
-  }
-
-  // 5-lobed swirling velocity bursts over 0.22s
-  for (int i = 0; i < 4; i++) {
-    if (i >= uSplashCount) break;
-    vec2 center = uSplashPos[i].xy * uAspect;
-    vec2 delta = pAspect - center;
-    float r = length(delta);
-    float rad = max(1e-5, uSplashRadius);
-    if (r < rad * 3.0) {
-      float angle = atan(delta.y, delta.x);
-      float lobes = 1.0 + 0.42 * cos(5.0 * angle + uSplashPos[i].z);
-      float falloff = exp(-(r * r) / (rad * rad)) * lobes * (1.0 - uSplashPos[i].w);
-      vec2 dir = r > 1e-5 ? delta / r : vec2(1.0, 0.0);
-      vec2 swirl = vec2(-dir.y, dir.x);
-      s += (dir + swirl * uSplashSwirl) * falloff * uSplashSpeed;
-    }
   }
 
   float speed = length(s);
@@ -239,9 +208,9 @@ uniform vec4 uStrokePos[6];
 uniform vec2 uStrokeRadii[6]; // (r0, r1) tapered along segment
 uniform float uStrokePeak[6];
 
-uniform int uSplashCount;
-uniform vec4 uSplashPos[4];   // (x, y, phase, blotRadius)
-uniform float uSplashPeak[4];
+uniform int uClickDotCount;
+uniform vec3 uClickDotPos[4]; // (x, y, radius)
+uniform float uClickDotPeak[4];
 
 vec4 cubicWeights(float x) {
   float x2 = x * x;
@@ -306,22 +275,13 @@ void main() {
     }
   }
 
-  // 3-harmonic wavy click blot
+  // Soft circular click mark
   for (int i = 0; i < 4; i++) {
-    if (i >= uSplashCount) break;
-    vec2 c = uSplashPos[i].xy * uAspect;
-    vec2 delta = pAspect - c;
-    float r = length(delta);
-    float angle = atan(delta.y, delta.x);
-    float modR = max(1e-5, uSplashPos[i].w) * (
-      1.0
-      + 0.16 * cos(3.0 * angle + uSplashPos[i].z)
-      + 0.10 * sin(5.0 * angle - uSplashPos[i].z * 1.4)
-      + 0.06 * cos(7.0 * angle + uSplashPos[i].z * 0.7)
-    );
-    float q = r / modR;
-    if (q < 4.0) {
-      d = max(d, uSplashPeak[i] * exp(-q));
+    if (i >= uClickDotCount) break;
+    vec2 c = uClickDotPos[i].xy * uAspect;
+    float q = length(pAspect - c) / max(1e-5, uClickDotPos[i].z);
+    if (q < 2.0) {
+      d = max(d, uClickDotPeak[i] * exp(-2.2 * q * q));
     }
   }
 
@@ -414,6 +374,8 @@ void main() {
 }
 `;
 
+const CLICK_DOT_DIAMETER_PX = 32;
+
 export class StableFluidEngine {
   private renderer: THREE.WebGLRenderer;
   private scene: THREE.Scene;
@@ -439,8 +401,7 @@ export class StableFluidEngine {
   private compositeMat: THREE.ShaderMaterial;
 
   private pendingStrokes: StrokeSegment[] = [];
-  private activeSplashes: ActiveSplash[] = [];
-  private splashSerial = 0;
+  private pendingClickDots: Array<{ x: number; y: number }> = [];
 
   // Pointer smoothing state matching reference (EMA 0.35 / 0.65 + 0.12s gap)
   private lastPtrCssX: number | null = null;
@@ -502,8 +463,8 @@ export class StableFluidEngine {
     const strokeRadInit = Array.from({ length: 6 }, () => 0.045);
     const dyeRadiiInit = Array.from({ length: 6 }, () => new THREE.Vector2(0.034, 0.034));
     const dyePeakInit = Array.from({ length: 6 }, () => 1.0);
-    const splashPosInit = Array.from({ length: 4 }, () => new THREE.Vector4());
-    const splashPeakInit = Array.from({ length: 4 }, () => 1.0);
+    const clickDotPosInit = Array.from({ length: 4 }, () => new THREE.Vector3());
+    const clickDotPeakInit = Array.from({ length: 4 }, () => 1.0);
 
     this.velAdvectMat = new THREE.ShaderMaterial({
       vertexShader: FULLSCREEN_VERT,
@@ -520,11 +481,6 @@ export class StableFluidEngine {
         uStrokePos: { value: strokePosInit },
         uStrokeVel: { value: strokeVelInit },
         uStrokeRadius: { value: strokeRadInit },
-        uSplashCount: { value: 0 },
-        uSplashPos: { value: splashPosInit },
-        uSplashRadius: { value: 0.055 },
-        uSplashSpeed: { value: 42 },
-        uSplashSwirl: { value: 0.35 },
       },
       depthTest: false,
       depthWrite: false,
@@ -608,9 +564,9 @@ export class StableFluidEngine {
         uStrokePos: { value: strokePosInit },
         uStrokeRadii: { value: dyeRadiiInit },
         uStrokePeak: { value: dyePeakInit },
-        uSplashCount: { value: 0 },
-        uSplashPos: { value: splashPosInit },
-        uSplashPeak: { value: splashPeakInit },
+        uClickDotCount: { value: 0 },
+        uClickDotPos: { value: clickDotPosInit },
+        uClickDotPeak: { value: clickDotPeakInit },
       },
       depthTest: false,
       depthWrite: false,
@@ -807,23 +763,18 @@ export class StableFluidEngine {
     this.dyeCleared = false;
   }
 
-  public addSplash(clientX: number, clientY: number, strength = 0.18) {
+  public addClickDot(clientX: number, clientY: number) {
     if (this.isPaused || this.isDisposed) return;
-    if (this.activeSplashes.length >= 4) {
-      this.activeSplashes.shift();
+    if (this.pendingClickDots.length >= 4) {
+      this.pendingClickDots.shift();
     }
-    const phase = (this.splashSerial++ * 2.39996) % (Math.PI * 2);
-    this.activeSplashes.push({
+    this.pendingClickDots.push({
       x: clientX / this.cssW,
       y: 1 - clientY / this.cssH,
-      strength,
-      elapsed: 0,
-      phase,
     });
     const now = performance.now();
     this.lastInputTime = now;
-    this.dyeLevel = Math.max(this.dyeLevel, 0.5 + strength * 0.4);
-    this.velCleared = false;
+    this.dyeLevel = Math.max(this.dyeLevel, 0.56);
     this.dyeCleared = false;
   }
 
@@ -877,7 +828,7 @@ export class StableFluidEngine {
     this.renderer.setRenderTarget(null);
     this.renderer.clear(true, false, false);
     this.pendingStrokes = [];
-    this.activeSplashes = [];
+    this.pendingClickDots = [];
     this.dyeLevel = 0;
     this.velCleared = true;
     this.dyeCleared = true;
@@ -908,12 +859,12 @@ export class StableFluidEngine {
       this.dyeLevel *= decay;
 
       // Reference idle checks: still = 3s clears velocity; dye clears when level < 0.425
-      if (sinceInput >= 3.0 && !this.velCleared && this.activeSplashes.length === 0) {
+      if (sinceInput >= 3.0 && !this.velCleared) {
         this.clearTargets([this.velA, this.velB, this.curlRT, this.divRT, this.pressA, this.pressB]);
         this.velCleared = true;
       }
 
-      if (this.dyeLevel < 0.425 && this.pendingStrokes.length === 0 && this.activeSplashes.length === 0) {
+      if (this.dyeLevel < 0.425 && this.pendingStrokes.length === 0 && this.pendingClickDots.length === 0) {
         if (!this.dyeCleared) {
           this.clearTargets([this.dyeA, this.dyeB]);
           this.renderer.setRenderTarget(null);
@@ -931,36 +882,8 @@ export class StableFluidEngine {
       this.lastScrollY = currentScrollY;
       const shiftY = -scrollDelta / Math.max(1, this.cssH);
 
-      // Advance active click splashes (0.22s duration)
-      const isNarrow = this.cssW < 768;
-      const mobileBlotScale = isNarrow ? 1.4 : 1;
-      const activeSplashOut: { x: number; y: number; phase: number; progress: number; blotR: number; blotPeak: number }[] = [];
-
-      for (let i = this.activeSplashes.length - 1; i >= 0; i--) {
-        const sp = this.activeSplashes[i];
-        sp.elapsed += dt;
-        const p = Math.min(1, sp.elapsed / 0.22);
-        const blotR =
-          0.0866 *
-          Math.pow(sp.strength, 1.28) *
-          mobileBlotScale *
-          (0.6 + 0.4 * Math.sqrt(p));
-        const blotPeak = 0.72 * (1 - 0.28 * p) * Math.min(1, 0.72 + sp.strength * 0.35);
-        activeSplashOut.push({
-          x: sp.x,
-          y: sp.y,
-          phase: sp.phase,
-          progress: p,
-          blotR,
-          blotPeak,
-        });
-        if (sp.elapsed >= 0.22) {
-          this.activeSplashes.splice(i, 1);
-        }
-      }
-
       const strokeCount = Math.min(6, this.pendingStrokes.length);
-      const splashCount = Math.min(4, activeSplashOut.length);
+      const clickDotCount = Math.min(4, this.pendingClickDots.length);
 
       // Populate velocity & dye stroke uniforms
       const velPos = this.velAdvectMat.uniforms.uStrokePos.value as THREE.Vector4[];
@@ -978,33 +901,32 @@ export class StableFluidEngine {
         dyePeaks[i] = st.dyePeak;
       }
 
-      const velSplashPos = this.velAdvectMat.uniforms.uSplashPos.value as THREE.Vector4[];
-      const dyeSplashPos = this.dyePaintMat.uniforms.uSplashPos.value as THREE.Vector4[];
-      const dyeSplashPeak = this.dyePaintMat.uniforms.uSplashPeak.value as number[];
+      const dyeClickDotPos = this.dyePaintMat.uniforms.uClickDotPos.value as THREE.Vector3[];
+      const dyeClickDotPeak = this.dyePaintMat.uniforms.uClickDotPeak.value as number[];
+      const clickDotRadius =
+        CLICK_DOT_DIAMETER_PX / Math.max(1, Math.min(this.cssW, this.cssH));
 
-      for (let i = 0; i < splashCount; i++) {
-        const sp = activeSplashOut[i];
-        velSplashPos[i].set(sp.x, sp.y, sp.phase, sp.progress);
-        dyeSplashPos[i].set(sp.x, sp.y, sp.phase, sp.blotR);
-        dyeSplashPeak[i] = sp.blotPeak;
+      for (let i = 0; i < clickDotCount; i++) {
+        const dot = this.pendingClickDots[i];
+        dyeClickDotPos[i].set(dot.x, dot.y, clickDotRadius);
+        dyeClickDotPeak[i] = 0.86;
       }
 
       this.pendingStrokes.length = 0;
+      this.pendingClickDots.length = 0;
 
       // Velocity solve (skipped when cleared & no new inputs)
-      const velActive = !this.velCleared || strokeCount > 0 || splashCount > 0;
+      const velActive = !this.velCleared || strokeCount > 0;
       if (velActive) {
         this.velCleared = false;
         const dtFactor = Math.min(2, dt * 60);
 
-        // Step 1: Advect + Drag-blended strokes + 5-lobed splashes
+        // Step 1: Advect + drag-blended strokes
         this.velAdvectMat.uniforms.uVelocity.value = this.velA.texture;
         this.velAdvectMat.uniforms.uDt.value = dt;
         this.velAdvectMat.uniforms.uDissipation.value = Math.pow(0.94, dt * 60);
         this.velAdvectMat.uniforms.uDrag.value = 1 - Math.pow(1 - 0.85, dtFactor);
         this.velAdvectMat.uniforms.uStrokeCount.value = strokeCount;
-        this.velAdvectMat.uniforms.uSplashCount.value = splashCount;
-        this.velAdvectMat.uniforms.uSplashSpeed.value = 42 * dtFactor;
         this.renderPass(this.velAdvectMat, this.velB);
         [this.velA, this.velB] = [this.velB, this.velA];
 
@@ -1047,7 +969,7 @@ export class StableFluidEngine {
       this.dyePaintMat.uniforms.uShiftY.value = shiftY;
       this.dyePaintMat.uniforms.uVelActive.value = velActive ? 1 : 0;
       this.dyePaintMat.uniforms.uStrokeCount.value = strokeCount;
-      this.dyePaintMat.uniforms.uSplashCount.value = splashCount;
+      this.dyePaintMat.uniforms.uClickDotCount.value = clickDotCount;
       this.renderPass(this.dyePaintMat, this.dyeB);
       [this.dyeA, this.dyeB] = [this.dyeB, this.dyeA];
 

@@ -95,7 +95,7 @@ export function FluidCursor({ enabled, onReady }: FluidCursorProps) {
 
     const handlePointerDown = (e: PointerEvent) => {
       if (!enabledRef.current || e.pointerType === "touch") return;
-      engine.addSplash(e.clientX, e.clientY);
+      engine.addClickDot(e.clientX, e.clientY);
     };
 
     const handlePointerLeave = () => {
