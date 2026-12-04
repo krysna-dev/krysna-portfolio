@@ -64,21 +64,24 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
               type="button"
               onClick={handleCopyEmail}
               data-cursor="COPY"
-              className="flash-btn inline-flex items-center gap-2.5 border border-[#F3F4F1]/25 bg-transparent text-[#F3F4F1] hover:border-[#10B981] px-6 py-4 text-sm sm:text-base font-semibold"
+              aria-label={copied ? "Email address copied" : `Copy ${SITE_CONFIG.email}`}
+              className="flash-btn inline-flex min-w-0 max-w-full items-center gap-2.5 border border-[#F3F4F1]/25 bg-transparent text-[#F3F4F1] hover:border-[#10B981] px-6 py-4 text-sm sm:text-base font-semibold"
             >
               {copied ? (
                 <>
                   <RevealText fluidTextColor="white" className="shrink-0 text-[#10B981]">
                     <Check className="w-4 h-4" />
                   </RevealText>
-                  <RevealText fluidReveal={false}>Copied: {SITE_CONFIG.email}</RevealText>
+                  <RevealText fluidReveal={false}>Copied</RevealText>
                 </>
               ) : (
                 <>
                   <RevealText fluidTextColor="white" className="shrink-0 text-[#10B981]">
                     <Copy className="w-4 h-4" />
                   </RevealText>
-                  <RevealText fluidReveal={false}>Copy {SITE_CONFIG.email}</RevealText>
+                  <RevealText fluidReveal={false} className="min-w-0 break-all sm:break-normal">
+                    {SITE_CONFIG.email}
+                  </RevealText>
                 </>
               )}
             </button>
