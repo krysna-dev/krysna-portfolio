@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import React from "react";
+import { ArrowUpRight, Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { KrysnaWordmark } from "./Brand";
 import { SITE_CONFIG } from "@/data/portfolio";
 import { RevealText } from "./RevealText";
@@ -11,18 +11,6 @@ interface FooterSectionProps {
 }
 
 export function FooterSection({ onNavigateSection }: FooterSectionProps) {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(SITE_CONFIG.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
-    } catch {
-      // Clipboard fallback ignored
-    }
-  };
-
   return (
     <footer
       id="contact"
@@ -73,31 +61,18 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
               <ArrowUpRight className="w-4 h-4" />
             </a>
 
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              data-cursor="COPY"
-              aria-label={copied ? "Email address copied" : `Copy ${SITE_CONFIG.email}`}
+            <a
+              href="/Krishna_Bala_Shrestha_CV.pdf"
+              download
+              data-cursor="DOWNLOAD"
+              aria-label="Download CV"
               className="flash-btn inline-flex min-w-0 max-w-full items-center gap-2.5 border border-[#F3F4F1]/25 bg-transparent text-[#F3F4F1] hover:border-[#10B981] px-6 py-4 text-sm sm:text-base font-semibold"
             >
-              {copied ? (
-                <>
-                  <RevealText fluidTextColor="white" className="shrink-0 text-[#10B981]">
-                    <Check className="w-4 h-4" />
-                  </RevealText>
-                  <RevealText fluidReveal={false}>Copied</RevealText>
-                </>
-              ) : (
-                <>
-                  <RevealText fluidTextColor="white" className="shrink-0 text-[#10B981]">
-                    <Copy className="w-4 h-4" />
-                  </RevealText>
-                  <RevealText fluidReveal={false} className="min-w-0 break-all sm:break-normal">
-                    {SITE_CONFIG.email}
-                  </RevealText>
-                </>
-              )}
-            </button>
+              <RevealText fluidTextColor="white" className="shrink-0 text-[#10B981]">
+                <Download className="w-4 h-4" />
+              </RevealText>
+              <RevealText fluidReveal={false}>Download CV</RevealText>
+            </a>
           </div>
         </div>
 
