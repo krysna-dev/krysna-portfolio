@@ -52,26 +52,26 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
             </a>
 
             <a
-              href={`mailto:${SITE_CONFIG.email}`}
-              data-cursor="MAIL"
-              className="flash-btn inline-flex items-center gap-2.5 border border-[#F3F4F1]/55 bg-[#10B981] text-[#0B0F10] hover:bg-[#34D399] px-7 py-4 text-sm sm:text-base font-bold tracking-wide"
-            >
-              <Mail className="w-4 h-4" />
-              Email {SITE_CONFIG.name.split(" ")[0]}
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-
-            <a
               href="/Krishna_Bala_Shrestha_CV.pdf"
               download
               data-cursor="DOWNLOAD"
               aria-label="Download CV"
-              className="flash-btn inline-flex min-w-0 max-w-full items-center gap-2.5 border border-[#F3F4F1]/25 bg-transparent text-[#F3F4F1] hover:border-[#10B981] px-6 py-4 text-sm sm:text-base font-semibold"
+              className="flash-btn inline-flex min-w-0 max-w-full items-center gap-2.5 border border-[#F3F4F1]/55 bg-[#10B981] text-[#0B0F10] hover:bg-[#34D399] px-7 py-4 text-sm sm:text-base font-bold tracking-wide"
             >
-              <RevealText fluidTextColor="white" className="shrink-0 text-[#10B981]">
+              <RevealText fluidReveal={false} className="shrink-0">
                 <Download className="w-4 h-4" />
               </RevealText>
               <RevealText fluidReveal={false}>Download CV</RevealText>
+            </a>
+
+            <a
+              href={`mailto:${SITE_CONFIG.email}`}
+              data-cursor="MAIL"
+              className="flash-btn inline-flex items-center gap-2.5 border border-[#F3F4F1]/55 bg-transparent text-[#F3F4F1] hover:border-[#F3F4F1] px-7 py-4 text-sm sm:text-base font-bold tracking-wide"
+            >
+              <Mail className="w-4 h-4" />
+              Email {SITE_CONFIG.name.split(" ")[0]}
+              <ArrowUpRight className="w-4 h-4" />
             </a>
           </div>
         </div>
