@@ -88,13 +88,19 @@ export function FluidCursor({ enabled, onReady }: FluidCursorProps) {
     updateLightSurfaceBounds();
 
     const handlePointerMove = (e: PointerEvent) => {
-      if (!enabledRef.current) return;
+      if (!enabledRef.current || e.pointerType === "touch") return;
       engine.addPointerMove(e.clientX, e.clientY);
     };
 
     const handlePointerDown = (e: PointerEvent) => {
       if (!enabledRef.current) return;
       engine.addClickDot(e.clientX, e.clientY);
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (!enabledRef.current) return;
+      const touch = e.touches[0];
+      if (touch) engine.addPointerMove(touch.clientX, touch.clientY);
     };
 
     const handlePointerEnd = (e: PointerEvent) => {
@@ -121,6 +127,7 @@ export function FluidCursor({ enabled, onReady }: FluidCursorProps) {
     window.addEventListener("pointerdown", handlePointerDown, { passive: true });
     window.addEventListener("pointerup", handlePointerEnd, { passive: true });
     window.addEventListener("pointercancel", handlePointerEnd, { passive: true });
+    window.addEventListener("touchmove", handleTouchMove, { passive: true });
     document.addEventListener("mouseleave", handlePointerLeave);
     window.addEventListener("blur", handlePointerLeave);
     window.addEventListener("resize", handleResize, { passive: true });
@@ -133,6 +140,7 @@ export function FluidCursor({ enabled, onReady }: FluidCursorProps) {
       window.removeEventListener("pointerdown", handlePointerDown);
       window.removeEventListener("pointerup", handlePointerEnd);
       window.removeEventListener("pointercancel", handlePointerEnd);
+      window.removeEventListener("touchmove", handleTouchMove);
       document.removeEventListener("mouseleave", handlePointerLeave);
       window.removeEventListener("blur", handlePointerLeave);
       window.removeEventListener("resize", handleResize);
