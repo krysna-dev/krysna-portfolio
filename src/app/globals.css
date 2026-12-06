@@ -313,7 +313,7 @@ html.fluid-reveal-active .fluid-border-copy {
   visibility: visible;
 }
 
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   .fluid-reveal-copy,
   .fluid-border-copy {
     display: none !important;

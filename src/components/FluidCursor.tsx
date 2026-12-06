@@ -41,8 +41,7 @@ export function FluidCursor({ enabled, onReady }: FluidCursorProps) {
     }
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (prefersReducedMotion || !isFinePointer) {
+    if (prefersReducedMotion) {
       reportReady();
       return;
     }
@@ -89,13 +88,17 @@ export function FluidCursor({ enabled, onReady }: FluidCursorProps) {
     updateLightSurfaceBounds();
 
     const handlePointerMove = (e: PointerEvent) => {
-      if (!enabledRef.current || e.pointerType === "touch") return;
+      if (!enabledRef.current) return;
       engine.addPointerMove(e.clientX, e.clientY);
     };
 
     const handlePointerDown = (e: PointerEvent) => {
-      if (!enabledRef.current || e.pointerType === "touch") return;
+      if (!enabledRef.current) return;
       engine.addClickDot(e.clientX, e.clientY);
+    };
+
+    const handlePointerEnd = (e: PointerEvent) => {
+      if (e.pointerType === "touch") engine.liftPointer();
     };
 
     const handlePointerLeave = () => {
@@ -116,6 +119,8 @@ export function FluidCursor({ enabled, onReady }: FluidCursorProps) {
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("pointerdown", handlePointerDown, { passive: true });
+    window.addEventListener("pointerup", handlePointerEnd, { passive: true });
+    window.addEventListener("pointercancel", handlePointerEnd, { passive: true });
     document.addEventListener("mouseleave", handlePointerLeave);
     window.addEventListener("blur", handlePointerLeave);
     window.addEventListener("resize", handleResize, { passive: true });
@@ -126,6 +131,8 @@ export function FluidCursor({ enabled, onReady }: FluidCursorProps) {
       if (readyFrameId !== null) window.cancelAnimationFrame(readyFrameId);
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerdown", handlePointerDown);
+      window.removeEventListener("pointerup", handlePointerEnd);
+      window.removeEventListener("pointercancel", handlePointerEnd);
       document.removeEventListener("mouseleave", handlePointerLeave);
       window.removeEventListener("blur", handlePointerLeave);
       window.removeEventListener("resize", handleResize);

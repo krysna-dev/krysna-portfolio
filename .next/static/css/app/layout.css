@@ -2442,7 +2442,7 @@ html.fluid-reveal-active .fluid-border-copy {
   visibility: visible;
 }
 
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   .fluid-reveal-copy,
   .fluid-border-copy {
     display: none !important;
@@ -2800,11 +2800,6 @@ html.fluid-reveal-active .fluid-border-copy {
     --tw-space-y-reverse: 0;
     margin-top: calc(6rem * calc(1 - var(--tw-space-y-reverse)));
     margin-bottom: calc(6rem * var(--tw-space-y-reverse));
-  }
-
-  .sm\:break-normal {
-    overflow-wrap: normal;
-    word-break: normal;
   }
 
   .sm\:p-6 {
