@@ -12,8 +12,8 @@ interface MarqueeSectionProps {
 export function MarqueeSection({ onExploreCapabilities }: MarqueeSectionProps) {
   return (
     <section data-tone="dark" className="relative py-12 sm:py-24 overflow-hidden">
-      <div className="relative z-10 overflow-hidden border-y border-[#F3F4F1]/12 py-7 sm:py-9">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 mb-6">
+      <div className="relative z-10 overflow-hidden border-y border-[rgba(243,244,241,0.08)] py-5 sm:py-7">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 mb-4">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#10B981]">
             Selected work
           </p>
@@ -34,10 +34,10 @@ export function MarqueeSection({ onExploreCapabilities }: MarqueeSectionProps) {
                     role="listitem"
                   >
                     <div>
-                      <p className="text-2xl sm:text-3xl lg:text-4xl font-medium tracking-[-0.04em] text-[#F3F4F1] whitespace-nowrap">
+                      <p className="text-lg sm:text-xl lg:text-2xl font-medium tracking-[-0.03em] text-[#F3F4F1] whitespace-nowrap">
                         {item.label}
                       </p>
-                      <p className="mt-2 font-mono text-[11px] sm:text-xs uppercase tracking-[0.1em] text-[#F3F4F1]/60 whitespace-nowrap">
+                      <p className="mt-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.1em] text-[#F3F4F1]/60 whitespace-nowrap">
                         {item.tag}
                       </p>
                     </div>
