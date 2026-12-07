@@ -10,46 +10,45 @@ interface MarqueeSectionProps {
 }
 
 export function MarqueeSection({ onExploreCapabilities }: MarqueeSectionProps) {
-  const repeated = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
-
   return (
     <section data-tone="dark" className="relative py-12 sm:py-24 overflow-hidden">
-      {/* Infinite Marquee Strip */}
-      <div className="relative z-10 border-y border-[#F3F4F1]/10 py-5 marquee-wrap overflow-hidden">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 mb-3">
-          <RevealText
-            as="p"
-            fluidTextColor="white"
-            className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#F3F4F1]/45"
-          >
-            Delivered across builds, datasets, audits &amp; campus teams
-          </RevealText>
+      <div className="relative z-10 overflow-hidden border-y border-[#F3F4F1]/12 py-7 sm:py-9">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 mb-6">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#10B981]">
+            Selected work
+          </p>
         </div>
-        <div className="animate-marquee flex items-center gap-4 px-4">
-          {repeated.map((item, index) => (
-            <div
-              key={`${item.label}-${index}`}
-              className="shrink-0 inline-flex items-center gap-3 rounded-full border border-[#F3F4F1]/12 bg-[#0B0F10]/95 px-4 py-2"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
-              <RevealText
-                fluidTextColor="white"
-                className="text-sm font-semibold text-[#F3F4F1]/90 whitespace-nowrap"
+        <div className="work-marquee-viewport">
+          <div className="work-marquee-track">
+            {[0, 1].map((copy) => (
+              <div
+                key={copy}
+                className="work-marquee-group"
+                aria-hidden={copy === 1}
+                role="list"
               >
-                {item.label}
-              </RevealText>
-              <RevealText
-                fluidTextColor="white"
-                className="font-mono text-[11px] uppercase tracking-wider text-[#F3F4F1]/50 whitespace-nowrap"
-              >
-                {item.tag}
-              </RevealText>
-            </div>
-          ))}
+                {MARQUEE_ITEMS.map((item, index) => (
+                  <div
+                    key={`${item.label}-${index}`}
+                    className="work-marquee-item"
+                    role="listitem"
+                  >
+                    <div>
+                      <p className="text-2xl sm:text-3xl lg:text-4xl font-medium tracking-[-0.04em] text-[#F3F4F1] whitespace-nowrap">
+                        {item.label}
+                      </p>
+                      <p className="mt-2 font-mono text-[11px] sm:text-xs uppercase tracking-[0.1em] text-[#F3F4F1]/60 whitespace-nowrap">
+                        {item.tag}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* Claim / Statement Beat (weflash.studio editorial pause) */}
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-16 sm:pt-28 pb-8">
         <div className="max-w-4xl">
           <RevealText
