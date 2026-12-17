@@ -44,8 +44,12 @@ export function Header({
             }`}
             aria-label="Scroll to top"
           >
-            <KMonogram tone={tone} className="h-8 sm:h-9 w-auto shrink-0" />
-            <KrysnaWordmark tone={tone} className="h-4 sm:h-[18px] w-auto hidden sm:block" />
+            <KMonogram tone={tone} priority className="h-8 sm:h-9 w-auto shrink-0" />
+            <KrysnaWordmark
+              tone={tone}
+              priority
+              className="h-4 sm:h-[18px] w-auto hidden sm:block"
+            />
           </button>
 
           {/* Right Controls: Fluid Cursor ON/OFF Toggle + Menu Pill */}
@@ -63,7 +67,9 @@ export function Header({
             >
               <RevealText
                 fluidTextColor="white"
-                className={`shrink-0 transition-colors ${fluidEnabled ? "text-[#10B981]" : "opacity-45"}`}
+                className={`shrink-0 transition-colors ${
+                  fluidEnabled ? (tone === "light" ? "text-[#047857]" : "text-[#10B981]") : "opacity-45"
+                }`}
               >
                 <Droplets className="w-3.5 h-3.5" />
               </RevealText>
@@ -71,7 +77,9 @@ export function Header({
               <span
                 className={`font-mono text-[10px] px-1.5 py-0.5 rounded ${
                   fluidEnabled
-                    ? "bg-[#10B981]/15 text-[#10B981]"
+                    ? tone === "light"
+                      ? "bg-[#047857]/5 text-[#047857]"
+                      : "bg-[#10B981]/15 text-[#10B981]"
                     : tone === "light"
                     ? "bg-[#0B0F10]/10 text-[#0B0F10]/60"
                     : "bg-[#F3F4F1]/10 text-[#F3F4F1]/60"
@@ -86,6 +94,7 @@ export function Header({
               onClick={onToggleMenu}
               aria-expanded={menuOpen}
               aria-controls="krysna-menu-overlay"
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
               className={`flash-btn flex items-center gap-2.5 px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold tracking-wide uppercase transition-colors ${
                 menuOpen
                   ? "border border-[#F3F4F1]/70 bg-[#0B0F10] text-[#F3F4F1]"

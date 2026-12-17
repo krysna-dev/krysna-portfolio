@@ -41,9 +41,9 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
             <a
               href={SITE_CONFIG.linkedin}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               data-cursor="LINKEDIN"
-              aria-label={`Connect with ${SITE_CONFIG.name} on LinkedIn`}
+              aria-label={`Connect on LinkedIn — ${SITE_CONFIG.name}`}
               className="flash-btn inline-flex items-center gap-2.5 border border-[#F3F4F1]/55 bg-[#10B981] text-[#0B0F10] hover:bg-[#34D399] px-7 py-4 text-sm sm:text-base font-bold tracking-wide"
             >
               <Linkedin aria-hidden="true" className="w-4 h-4 shrink-0" />
@@ -161,7 +161,7 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
               <a
                 href={SITE_CONFIG.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-[#F3F4F1]/75 hover:text-[#10B981] transition-colors"
               >
                 <Github aria-hidden="true" className="w-4 h-4 shrink-0" />
@@ -175,7 +175,7 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
               <a
                 href={SITE_CONFIG.linkedin}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-[#F3F4F1]/75 hover:text-[#10B981] transition-colors"
               >
                 <Linkedin aria-hidden="true" className="w-4 h-4 shrink-0" />
@@ -192,7 +192,7 @@ export function FooterSection({ onNavigateSection }: FooterSectionProps) {
 
         {/* Full-Width Oversized Brand Wordmark (weflash.studio closing signature) */}
         <div className="pt-8 pb-6 border-t border-[#F3F4F1]/10">
-          <KrysnaWordmark tone="dark" className="w-full h-auto" />
+          <KrysnaWordmark tone="dark" alt="" className="w-full h-auto" />
         </div>
 
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-4 font-mono text-[11px] uppercase tracking-wider text-[#F3F4F1]/45">

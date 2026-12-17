@@ -59,6 +59,8 @@ export function MenuOverlay({
       role="dialog"
       aria-modal="true"
       aria-label="Site navigation"
+      aria-hidden={!open}
+      inert={!open}
       className={`fixed inset-0 z-30 bg-[#F3F4F1] text-[#0B0F10] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-y-auto ${
         open ? "opacity-100 pointer-events-auto translate-y-0" : "opacity-0 pointer-events-none -translate-y-4"
       }`}
@@ -82,7 +84,7 @@ export function MenuOverlay({
                 <span className="text-3xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight uppercase group-hover:translate-x-3 transition-transform duration-300">
                   {item.label}
                 </span>
-                <span className="hidden sm:block font-mono text-xs sm:text-sm uppercase tracking-widest text-[#0B0F10]/60 group-hover:text-[#0D9468]">
+                <span className="hidden sm:block font-mono text-xs sm:text-sm uppercase tracking-widest text-[#0B0F10]/60 group-hover:text-[#047857]">
                   <RevealText fluidTextColor="white">{item.hint}</RevealText>
                 </span>
               </button>
@@ -103,7 +105,7 @@ export function MenuOverlay({
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
-                className="text-sm sm:text-base font-semibold hover:text-[#0D9468] transition-colors"
+                className="text-sm sm:text-base font-semibold hover:text-[#047857] transition-colors"
               >
                 {SITE_CONFIG.email}
               </a>
@@ -113,7 +115,7 @@ export function MenuOverlay({
                 className="inline-flex items-center gap-1.5 text-xs font-mono uppercase px-2.5 py-1 rounded-full bg-[#0B0F10]/5 hover:bg-[#10B981]/20 transition-colors"
               >
                 {copied ? (
-                  <RevealText fluidTextColor="white" className="text-[#0D9468]">
+                  <RevealText fluidTextColor="white" className="text-[#047857]">
                     <Check className="w-3 h-3" />
                   </RevealText>
                 ) : (
@@ -131,8 +133,8 @@ export function MenuOverlay({
             <a
               href={SITE_CONFIG.github}
               target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 hover:text-[#0D9468] transition-colors"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 hover:text-[#047857] transition-colors"
             >
               GitHub
               <RevealText fluidTextColor="white">
@@ -142,8 +144,8 @@ export function MenuOverlay({
             <a
               href={SITE_CONFIG.linkedin}
               target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 hover:text-[#0D9468] transition-colors"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 hover:text-[#047857] transition-colors"
             >
               LinkedIn
               <RevealText fluidTextColor="white">
@@ -157,7 +159,7 @@ export function MenuOverlay({
             >
               <RevealText
                 fluidTextColor="white"
-                className={fluidEnabled ? "text-[#0D9468]" : "opacity-50"}
+                className={fluidEnabled ? "text-[#047857]" : "opacity-50"}
               >
                 <Droplets className="w-3.5 h-3.5" />
               </RevealText>

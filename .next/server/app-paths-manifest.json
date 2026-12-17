@@ -1,3 +1,5 @@
 {
+  "/icon.png/route": "app/icon.png/route.js",
+  "/robots.txt/route": "app/robots.txt/route.js",
   "/page": "app/page.js"
 }

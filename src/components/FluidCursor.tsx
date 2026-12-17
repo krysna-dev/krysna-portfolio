@@ -6,17 +6,14 @@ import { RevealMaskController } from "@/lib/revealMask";
 
 interface FluidCursorProps {
   enabled: boolean;
-  onReady?: () => void;
 }
 
-export function FluidCursor({ enabled, onReady }: FluidCursorProps) {
+export function FluidCursor({ enabled }: FluidCursorProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const engineRef = useRef<StableFluidEngine | null>(null);
   const maskCtrlRef = useRef<RevealMaskController | null>(null);
   const enabledRef = useRef(enabled);
-  const onReadyRef = useRef(onReady);
 
-  onReadyRef.current = onReady;
   useEffect(() => {
     enabledRef.current = enabled;
     engineRef.current?.setPaused(!enabled);
@@ -26,26 +23,12 @@ export function FluidCursor({ enabled, onReady }: FluidCursorProps) {
   }, [enabled]);
 
   useEffect(() => {
-    let readyReported = false;
-    let readyFrameId: number | null = null;
-    const reportReady = () => {
-      if (readyReported) return;
-      readyReported = true;
-      onReadyRef.current?.();
-    };
-
     const canvas = canvasRef.current;
-    if (!canvas) {
-      reportReady();
-      return;
-    }
+    if (!canvas) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (prefersReducedMotion || !isFinePointer) {
-      reportReady();
-      return;
-    }
+    if (prefersReducedMotion || !isFinePointer) return;
 
     let maskCtrl: RevealMaskController | null = null;
     let engine: StableFluidEngine | null = null;
@@ -62,14 +45,10 @@ export function FluidCursor({ enabled, onReady }: FluidCursorProps) {
       engine?.dispose();
       maskCtrl?.dispose();
       console.error("The WebGL cursor could not initialize; continuing without it.", error);
-      reportReady();
       return;
     }
 
-    if (!maskCtrl || !engine) {
-      reportReady();
-      return;
-    }
+    if (!maskCtrl || !engine) return;
 
     engineRef.current = engine;
     maskCtrlRef.current = maskCtrl;
@@ -120,10 +99,8 @@ export function FluidCursor({ enabled, onReady }: FluidCursorProps) {
     window.addEventListener("blur", handlePointerLeave);
     window.addEventListener("resize", handleResize, { passive: true });
     window.addEventListener("scroll", handleScroll, { passive: true });
-    readyFrameId = window.requestAnimationFrame(reportReady);
 
     return () => {
-      if (readyFrameId !== null) window.cancelAnimationFrame(readyFrameId);
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("mouseleave", handlePointerLeave);

@@ -2,7 +2,6 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
-import { Preloader } from "./Preloader";
 import { FluidCursor } from "./FluidCursor";
 import { CustomCursor } from "./CustomCursor";
 import { Header } from "./Header";
@@ -25,9 +24,6 @@ export function PortfolioApp() {
   const bodyOverflowBeforeLockRef = useRef<string | null>(null);
 
   const [fluidEnabled, setFluidEnabled] = useState(true);
-  const [fluidReady, setFluidReady] = useState(false);
-  const [preloaderActive, setPreloaderActive] = useState(true);
-  const [portfolioRevealed, setPortfolioRevealed] = useState(false);
   const [isProjectsLight, setIsProjectsLight] = useState(false);
   const [isTrackRecordLight, setIsTrackRecordLight] = useState(false);
   const isLightSection = isProjectsLight || isTrackRecordLight;
@@ -39,10 +35,6 @@ export function PortfolioApp() {
   const [tourStatus, setTourStatus] = useState<"idle" | "running" | "finished">("idle");
   const [tourProgress, setTourProgress] = useState(0);
   const [tourLabel, setTourLabel] = useState("Flash Tour");
-
-  const handleFluidReady = useCallback(() => setFluidReady(true), []);
-  const handleRevealStart = useCallback(() => setPortfolioRevealed(true), []);
-  const handlePreloaderComplete = useCallback(() => setPreloaderActive(false), []);
 
   // Restore saved fluid cursor preference & respect prefers-reduced-motion
   useEffect(() => {
@@ -85,15 +77,15 @@ export function PortfolioApp() {
     };
   }, []);
 
-  // Pause scrolling while the preloader, menu overlay, or case-study modal is active.
+  // Pause scrolling while the menu overlay or case-study modal is active.
   useEffect(() => {
-    if (menuOpen || modalOpen || preloaderActive) {
+    if (menuOpen || modalOpen) {
       lenisRef.current?.stop();
     } else {
       lenisRef.current?.start();
     }
     if (!modalOpen) {
-      if (menuOpen || preloaderActive) {
+      if (menuOpen) {
         if (bodyOverflowBeforeLockRef.current === null) {
           bodyOverflowBeforeLockRef.current = document.body.style.overflow;
         }
@@ -103,7 +95,7 @@ export function PortfolioApp() {
         bodyOverflowBeforeLockRef.current = null;
       }
     }
-  }, [menuOpen, modalOpen, preloaderActive]);
+  }, [menuOpen, modalOpen]);
 
   useEffect(() => {
     return () => {
@@ -221,16 +213,8 @@ export function PortfolioApp() {
 
   return (
     <div className="relative min-h-screen bg-[#0B0F10] text-[#F3F4F1]">
-      {preloaderActive && (
-        <Preloader
-          webglReady={fluidReady}
-          onRevealStart={handleRevealStart}
-          onComplete={handlePreloaderComplete}
-        />
-      )}
-
       {/* Background WebGL 2 Stable Fluids Cursor (z-[5] above section backgrounds, below z-10 content) */}
-      <FluidCursor enabled={fluidEnabled} onReady={handleFluidReady} />
+      <FluidCursor enabled={fluidEnabled} />
 
       {/* Unified Foreground Custom DOM Cursor (z-[90]) */}
       <CustomCursor enabled={fluidEnabled} isLightSection={isLightSection} />
@@ -253,7 +237,7 @@ export function PortfolioApp() {
         onToggleFluid={handleToggleFluid}
       />
 
-      <main className={`portfolio-main-reveal${portfolioRevealed ? " is-revealed" : ""}`}>
+      <main>
         <HeroSection
           onSeeReceipts={() => scrollToSection("projects")}
           onStartTour={startTour}

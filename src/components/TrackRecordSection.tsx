@@ -64,7 +64,7 @@ export function TrackRecordSection({ onSectionLightChange }: TrackRecordSectionP
               <div>
                 <RevealText
                   as="p"
-                  className="font-mono text-xs uppercase tracking-[0.22em] text-[#10B981] font-semibold mb-4"
+                  className="font-mono text-xs uppercase tracking-[0.22em] text-[#047857] font-semibold mb-4"
                 >
                   {SITE_CONFIG.copy.trackRecordEyebrow}
                 </RevealText>
@@ -122,7 +122,7 @@ export function TrackRecordSection({ onSectionLightChange }: TrackRecordSectionP
                       fluidReveal={false}
                       className="inline-flex w-fit items-center gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#0B0F10]/60"
                     >
-                      <RevealText fluidTextColor="white" className="shrink-0 text-[#10B981]">
+                      <RevealText fluidTextColor="white" className="shrink-0 text-[#047857]">
                         <MapPin aria-hidden="true" className="h-3 w-3" />
                       </RevealText>
                       {item.location}
@@ -178,7 +178,7 @@ export function TrackRecordSection({ onSectionLightChange }: TrackRecordSectionP
                 key={cert.title}
                 href={cert.verifyUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 data-cursor="VERIFY"
                 className="group rounded-2xl border border-[#F3F4F1]/12 bg-[#12181A]/90 p-5 sm:p-6 flex flex-col justify-between gap-5 transition-colors duration-300 hover:border-[#F3F4F1]/35"
               >
@@ -238,7 +238,7 @@ export function TrackRecordSection({ onSectionLightChange }: TrackRecordSectionP
             <a
               href={SITE_CONFIG.linkedin}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[#F3F4F1]/70 hover:text-[#10B981] transition-colors"
             >
               <RevealText fluidTextColor="white" className="whitespace-nowrap">
@@ -307,7 +307,7 @@ export function TrackRecordSection({ onSectionLightChange }: TrackRecordSectionP
                       <a
                         href={t.sourceUrl}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         aria-label={`View ${t.name}'s recommendation on LinkedIn`}
                         className="w-9 h-9 rounded-full border border-[#F3F4F1]/18 flex items-center justify-center text-[#F3F4F1] hover:bg-[#10B981] hover:text-[#0B0F10] hover:border-[#10B981] transition-colors"
                       >

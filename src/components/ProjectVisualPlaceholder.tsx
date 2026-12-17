@@ -193,7 +193,7 @@ export function ProjectVisualPlaceholder({ type }: Props) {
                 {idx === 0 ? (
                   <span className="text-[#10B981]">0{idx + 1}</span>
                 ) : (
-                  <RevealText fluidReveal={false} className="text-[#F3F4F1]/40">
+                  <RevealText fluidReveal={false} className="text-[#F3F4F1]/65">
                     0{idx + 1}
                   </RevealText>
                 )}

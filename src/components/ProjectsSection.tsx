@@ -172,7 +172,7 @@ export function ProjectsSection({
               <div>
                 <RevealText
                   as="p"
-                  className="font-mono text-xs uppercase tracking-[0.22em] text-[#0D9468] font-semibold mb-3"
+                  className="font-mono text-xs uppercase tracking-[0.22em] text-[#047857] font-semibold mb-3"
                 >
                   {SITE_CONFIG.copy.projectsEyebrow}
                 </RevealText>
@@ -225,7 +225,7 @@ export function ProjectsSection({
                   <div>
                     {/* Top Index + Tilted Stamp (weflash.studio GEFLASHT motif) */}
                     <div className="flex items-center justify-between gap-3 mb-4">
-                      <span className="font-mono text-xs font-semibold text-[#0B0F10]/55">
+                      <span className="font-mono text-xs font-semibold text-[#5C5E5D]">
                         <RevealText fluidReveal={false}>
                           {project.index} · {project.category}
                         </RevealText>
@@ -243,7 +243,9 @@ export function ProjectsSection({
                       aria-label={`Open case breakdown: ${project.title}`}
                       className="projects-card-img w-full h-44 sm:h-48 rounded-xl overflow-hidden border border-[#0B0F10]/12 mb-5 text-left block group-hover:scale-[1.01] transition-transform duration-300"
                     >
-                      <ProjectVisualPlaceholder type={project.visualType} />
+                      <span aria-hidden="true" className="block h-full">
+                        <ProjectVisualPlaceholder type={project.visualType} />
+                      </span>
                     </button>
 
                     <h3 className="text-xl sm:text-2xl font-bold leading-snug tracking-tight mb-2">
@@ -275,7 +277,8 @@ export function ProjectsSection({
                       <button
                         type="button"
                         onClick={() => setSelectedProject(project)}
-                        className="flash-btn inline-flex min-h-11 lg:min-h-0 items-center gap-1 border border-[#0B0F10]/20 px-3 py-2 text-xs font-bold uppercase tracking-wider text-[#0B0F10] hover:text-[#0D9468] transition-colors"
+                        aria-label={`Case Breakdown: ${project.title}`}
+                        className="flash-btn inline-flex min-h-11 lg:min-h-0 items-center gap-1 border border-[#0B0F10]/20 px-3 py-2 text-xs font-bold uppercase tracking-wider text-[#0B0F10] hover:text-[#047857] transition-colors"
                       >
                         Case Breakdown
                         <RevealText fluidTextColor="white">
@@ -286,7 +289,8 @@ export function ProjectsSection({
                       <a
                         href={project.repoUrl}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
+                        aria-label={`GitHub Repo: ${project.title}`}
                         className="flash-btn inline-flex min-h-11 lg:min-h-0 items-center gap-1.5 border border-[#F3F4F1]/45 bg-[#0B0F10] text-[#F3F4F1] hover:bg-[#10B981] hover:text-[#0B0F10] px-3.5 py-2 text-xs font-semibold"
                       >
                         GitHub Repo
@@ -325,7 +329,7 @@ export function ProjectsSection({
             <div className="flex items-start justify-between gap-4 mb-6">
               <div>
                 <div className="flex items-center gap-2.5 mb-2">
-                  <span className="font-mono text-xs uppercase tracking-widest text-[#0D9468] font-bold">
+                  <span className="font-mono text-xs uppercase tracking-widest text-[#047857] font-bold">
                     Case {selectedProject.index} · {selectedProject.category}
                   </span>
                   <span className="bg-[#10B981] text-[#0B0F10] font-mono text-[10px] font-bold px-2 py-0.5 stepped-tag">
@@ -353,7 +357,7 @@ export function ProjectsSection({
               </button>
             </div>
 
-            <div className="h-52 rounded-xl overflow-hidden border border-[#0B0F10]/12 mb-6">
+            <div aria-hidden="true" className="h-52 rounded-xl overflow-hidden border border-[#0B0F10]/12 mb-6">
               <ProjectVisualPlaceholder type={selectedProject.visualType} />
             </div>
 
@@ -405,7 +409,8 @@ export function ProjectsSection({
               <a
                 href={selectedProject.repoUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
+                aria-label={`Inspect Repository: ${selectedProject.title}`}
                 className="flash-btn inline-flex items-center gap-2 bg-[#0B0F10] text-[#F3F4F1] hover:bg-[#10B981] hover:text-[#0B0F10] px-5 py-2.5 text-sm font-bold"
               >
                 Inspect Repository
