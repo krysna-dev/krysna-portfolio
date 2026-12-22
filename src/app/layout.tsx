@@ -21,6 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  icons: {
+    icon: [{ url: "/icon.png", sizes: "512x512", type: "image/png" }],
+  },
   title: "Krishna Bala Shrestha (KRYSNA) | Data, QA, AI & UI",
   description:
     "Krishna Bala Shrestha (KRYSNA) is a Kathmandu-based BSc.IT student working across data analytics, manual QA, applied AI workflows and UI design.",
